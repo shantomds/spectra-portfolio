@@ -3,5 +3,5 @@ name = "spectra-portfolio"
 compatibility_date = "2025-01-01"
 
 # For: npx wrangler pages deploy
-# Build output is the project root (static HTML)
-pages_build_output_dir = "."
+# Build output: dist/ (created by `npm run build`)
+pages_build_output_dir = "dist"

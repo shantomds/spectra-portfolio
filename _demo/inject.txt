@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:720px; height:1280px; overflow:hidden; background:#000; }
+  body { font-family:'Fira Sans',sans-serif; color:#f5f5f0; position:relative; }
+  .mono { font-family:'Fira Code',monospace; }
+  .acc { color:#d9ff00; }
+  #stage { position:relative; width:720px; height:1280px; background:#000; overflow:hidden; }
+  #stage::before { content:""; position:absolute; width:620px; height:620px; top:-220px; right:-160px;
+    border-radius:50%; filter:blur(120px); background:radial-gradient(circle, rgba(217,255,0,.13), transparent 65%); }
+  #stage::after { content:""; position:absolute; width:560px; height:560px; bottom:-200px; left:-160px;
+    border-radius:50%; filter:blur(120px); background:radial-gradient(circle, rgba(217,255,0,.09), transparent 60%); }
+
+  .scene { position:absolute; inset:0; opacity:0; }
+
+  /* mark */
+  .mark { width:64px; height:64px; border-radius:16px; background:#d9ff00; overflow:hidden;
+    border:1px solid rgba(217,255,0,.5); box-shadow:0 0 34px rgba(217,255,0,.35); }
+  .mark img { width:100%; height:100%; object-fit:cover; }
+
+  /* pipeline nodes */
+  .node { position:absolute; left:70px; width:580px; height:86px; border-radius:14px;
+    background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.1);
+    display:flex; align-items:center; gap:16px; padding:0 20px; opacity:0; transform:translateX(-30px); }
+  .node .num { font-family:'Fira Code',monospace; font-size:13px; color:#d9ff00; width:30px; }
+  .node .t { font-size:19px; font-weight:600; }
+  .node .s { font-size:12.5px; color:#9a9a92; font-family:'Fira Code',monospace; margin-top:2px; }
+  .node .ic { width:44px; height:44px; border-radius:11px; background:rgba(217,255,0,.1);
+    display:flex; align-items:center; justify-content:center; flex:none; }
+  .node .ic svg { width:22px; height:22px; stroke:#d9ff00; }
+  .wire { position:absolute; left:91px; width:2px; background:linear-gradient(180deg,rgba(217,255,0,.5),rgba(217,255,0,.1)); transform-origin:top; }
+
+  /* dashboard mockup */
+  .dash { position:absolute; left:36px; top:210px; width:648px; border-radius:18px;
+    background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.1); overflow:hidden; }
+  .dash-top { display:flex; align-items:center; gap:12px; padding:14px 18px;
+    background:rgba(255,255,255,.05); border-bottom:1px solid rgba(255,255,255,.08); }
+  .dash-top .mark { width:38px; height:38px; border-radius:10px; }
+  .dash-top .n { font-size:15px; font-weight:700; }
+  .dash-top .s { font-size:10.5px; color:#9a9a92; font-family:'Fira Code',monospace; }
+  .chipd { font-family:'Fira Code',monospace; font-size:10px; color:#9a9a92;
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:12px; padding:3px 10px; }
+  .chipd b { color:#f5f5f0; }
+  .btnx { display:inline-block; font-size:13px; font-weight:600; border-radius:11px; padding:10px 16px;
+    background:linear-gradient(135deg,#e2ff2e,#d9ff00); color:#0a0a05; font-weight:700; }
+  .pbar { height:10px; border-radius:6px; background:rgba(255,255,255,.07); overflow:hidden; margin-top:14px; }
+  .pfill { height:100%; width:0%; background:linear-gradient(90deg,#a8cc00,#d9ff00); border-radius:6px; }
+  .plabel { font-family:'Fira Code',monospace; font-size:11.5px; color:#9a9a92; margin-top:10px; }
+
+  /* suggestion cards */
+  .scard { position:absolute; left:40px; width:640px; border-radius:14px; overflow:hidden;
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); opacity:0; }
+  .scard .thumb { width:100%; height:210px; object-fit:cover; display:block; }
+  .scard .bd { padding:16px 18px; }
+  .scard .pr { font-family:'Fira Code',monospace; font-size:11px; color:#d9ff00; margin-bottom:6px; }
+  .scard .cap { font-size:14.5px; font-weight:600; line-height:1.35; }
+  .scard .ap { position:absolute; top:14px; right:14px; font-size:11.5px; font-weight:700;
+    background:#d9ff00; color:#0a0a05; border-radius:10px; padding:6px 12px; opacity:0; }
+  .scard .ratio { position:absolute; top:14px; left:14px; font-family:'Fira Code',monospace; font-size:10.5px;
+    background:rgba(0,0,0,.65); border-radius:8px; padding:4px 9px; color:#d9ff00; }
+
+  /* generating */
+  .ring { position:relative; width:190px; height:190px; }
+  .ring svg { transform:rotate(-90deg); }
+  .ring .pct { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:'Fira Code',monospace; font-size:26px; color:#f5f5f0; }
+  .gimg { position:absolute; left:60px; top:280px; width:600px; border-radius:14px;
+    box-shadow:0 30px 80px rgba(0,0,0,.8); transform:scale(.92); opacity:0; }
+  .gtag { position:absolute; font-family:'Fira Code',monospace; font-size:11.5px; color:#0a0a05;
+    background:#d9ff00; border-radius:9px; padding:6px 12px; font-weight:700; opacity:0; }
+
+  /* pin */
+  .pincard { position:absolute; left:50px; top:230px; width:620px; border-radius:16px; overflow:hidden;
+    background:#fff; color:#111; box-shadow:0 40px 90px rgba(0,0,0,.85); opacity:0; transform:translateY(24px); }
+  .pincard img { width:100%; display:block; }
+  .pincard .cap2 { padding:20px 22px; font-size:16px; font-weight:600; color:#111; line-height:1.4; }
+  .pinbadge { position:absolute; left:50%; translate:-50% 0; top:96px; display:flex; align-items:center; gap:10px;
+    background:#111; border:1px solid #d9ff00; border-radius:14px; padding:14px 22px; opacity:0; }
+  .pinbadge .dot { width:12px; height:12px; border-radius:50%; background:#d9ff00; box-shadow:0 0 18px #d9ff00; }
+  .pinbadge .t { font-family:'Fira Code',monospace; font-size:14px; color:#f5f5f0; }
+
+  .endtitle { position:absolute; left:0; right:0; top:430px; text-align:center;
+    font-family:'Fira Sans',sans-serif; font-weight:800; font-size:54px; letter-spacing:-1px; opacity:0; }
+  .endsub { position:absolute; left:0; right:0; top:560px; text-align:center;
+    font-family:'Fira Code',monospace; font-size:16px; color:#9a9a92; opacity:0; }
+  .endmark { position:absolute; left:328px; top:300px; opacity:0; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- S0 intro -->
+  <div class="scene" id="s0">
+    <div class="mark" id="s0mark" style="position:absolute;left:328px;top:420px"><img src="img/logo.jpg"></div>
+    <div id="s0title" style="position:absolute;left:0;right:0;top:520px;text-align:center;font-weight:800;font-size:64px;letter-spacing:-1px;">Pinpost</div>
+    <div id="s0sub" class="mono" style="position:absolute;left:0;right:0;top:620px;text-align:center;font-size:16px;color:#9a9a92;">Flow → Pinterest · <span class="acc">on autopilot</span></div>
+  </div>
+
+  <!-- S1 pipeline -->
+  <div class="scene" id="s1">
+    <div class="mono" style="position:absolute;left:70px;top:150px;font-size:13px;color:#9a9a92;letter-spacing:2px;">THE PIPELINE</div>
+    <div class="wire" id="w1" style="top:250px;height:120px"></div>
+    <div class="wire" id="w2" style="top:388px;height:120px"></div>
+    <div class="wire" id="w3" style="top:526px;height:120px"></div>
+    <div class="wire" id="w4" style="top:664px;height:120px"></div>
+    <div class="node" id="n1" style="top:212px">
+      <div class="ic"><svg fill="none" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+      <div><div class="t">Pinterest refs</div><div class="s">hunt inspiration</div></div><div class="num">01</div>
+    </div>
+    <div class="node" id="n2" style="top:350px">
+      <div class="ic"><svg fill="none" viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></div>
+      <div><div class="t">30–50 prompts</div><div class="s">LLM writes the bank</div></div><div class="num">02</div>
+    </div>
+    <div class="node" id="n3" style="top:488px">
+      <div class="ic"><svg fill="none" viewBox="0 0 24 24"><path d="m12 3 1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3z"/></svg></div>
+      <div><div class="t">Flow AI paints</div><div class="s">one at a time · 3–5 min</div></div><div class="num">03</div>
+    </div>
+    <div class="node" id="n4" style="top:626px">
+      <div class="ic"><svg fill="none" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <div><div class="t">You approve</div><div class="s">reject the misses</div></div><div class="num">04</div>
+    </div>
+    <div class="node" id="n5" style="top:764px">
+      <div class="ic"><svg fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></div>
+      <div><div class="t">Auto-pinned</div><div class="s">captions · board: ai-slops</div></div><div class="num">05</div>
+    </div>
+  </div>
+
+  <!-- S2 build bank -->
+  <div class="scene" id="s2">
+    <div class="dash">
+      <div class="dash-top">
+        <div class="mark"><img src="img/logo.jpg"></div>
+        <div><div class="n">Pinpost</div><div class="s">flow-to-pinterest</div></div>
+        <div style="flex:1"></div>
+        <div class="chipd"><b id="bankCount">0</b> banked</div>
+      </div>
+      <div style="padding:18px 20px 22px">
+        <div class="btnx" id="bb">Build bank</div>
+        <div class="pbar"><div class="pfill" id="pfill"></div></div>
+        <div class="plabel" id="plabel">hunting Pinterest refs…</div>
+      </div>
+    </div>
+    <div class="mono" id="s2cap" style="position:absolute;left:36px;top:560px;width:648px;text-align:center;font-size:13px;color:#9a9a92;"></div>
+  </div>
+
+  <!-- S3 suggestions -->
+  <div class="scene" id="s3">
+    <div class="mono" style="position:absolute;left:40px;top:96px;font-size:13px;color:#9a9a92;letter-spacing:2px;">SUGGESTIONS — APPROVE THE GOOD ONES</div>
+    <div class="scard" id="c1" style="top:150px">
+      <span class="ratio">4:5</span>
+      <img class="thumb" src="img/ref1.jpg">
+      <div class="bd"><div class="pr">PROMPT · moody portrait, low angle, film grain</div>
+      <div class="cap">"Every face you show the world is just another mask."</div></div>
+      <div class="ap" id="ap1">APPROVED ✓</div>
+    </div>
+    <div class="scard" id="c2" style="top:585px">
+      <span class="ratio">9:16</span>
+      <img class="thumb" src="img/gen2.png">
+      <div class="bd"><div class="pr">PROMPT · surreal scale, misty valley, dawn light</div>
+      <div class="cap">"Industry, reclaimed by the fog."</div></div>
+      <div class="ap" id="ap2">APPROVED ✓</div>
+    </div>
+  </div>
+
+  <!-- S4 generating -->
+  <div class="scene" id="s4">
+    <div class="mono" style="position:absolute;left:0;right:0;top:130px;text-align:center;font-size:14px;color:#9a9a92;letter-spacing:2px;">FLOW AI IS PAINTING</div>
+    <div class="ring" style="position:absolute;left:265px;top:210px">
+      <svg width="190" height="190"><circle cx="95" cy="95" r="82" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/>
+      <circle id="ringfill" cx="95" cy="95" r="82" fill="none" stroke="#d9ff00" stroke-width="10" stroke-linecap="round"
+        stroke-dasharray="515" stroke-dashoffset="515"/></svg>
+      <div class="pct" id="rpct">0%</div>
+    </div>
+    <img class="gimg" id="gimg" src="img/gen1.png">
+    <div class="gtag" id="gt1" style="left:470px;top:300px">APPROVED ✓</div>
+  </div>
+
+  <!-- S5 pin -->
+  <div class="scene" id="s5">
+    <div class="pincard">
+      <img src="img/gen2.png">
+      <div class="cap2">Chimney Tree — Industry Reclaimed. Shot in a misty valley at dawn, 2026.</div>
+    </div>
+    <div class="pinbadge" id="pinbadge">
+      <div class="dot"></div><div class="t">Pinned to ai-slops ✓</div>
+    </div>
+  </div>
+
+  <!-- S6 outro -->
+  <div class="scene" id="s6">
+    <div class="mark endmark" id="endmark"><img src="img/logo.jpg"></div>
+    <div class="endtitle" id="endt">Design × Automation × AI</div>
+    <div class="endsub" id="ends">sakib hossen · dhaka · pinpost</div>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+const ph = (t, start, dur) => clamp01((t - start) / dur);
+const ease = (p) => 1 - Math.pow(1 - p, 3);
+const fadeIn = (el, p) => { el.style.opacity = ease(p); };
+const rise = (el, p, d) => { el.style.opacity = ease(p); el.style.transform = `translateY(${(1 - ease(p)) * d}px)`; };
+
+window.seek = function (t) {
+  const show = (el, o) => { el.style.opacity = o; };
+
+  /* S0 intro 0–3.6 */
+  const p0 = ph(t, 0.2, 2.6), o0 = 1 - clamp01((t - 3.1) / 0.5);
+  show($("s0"), o0);
+  $("s0mark").style.transform = `scale(${0.6 + ease(Math.min(1, p0 * 2)) * 0.4})`;
+  fadeIn($("s0title"), clamp01((p0 - 0.25) / 0.6));
+  fadeIn($("s0sub"), clamp01((p0 - 0.6) / 0.4));
+
+  /* S1 pipeline 3.8–9.2 */
+  const o1 = 1 - clamp01((t - 8.7) / 0.5);
+  show($("s1"), t > 3.4 && t < 9.2 ? 1 : 0);
+  const nodes = [$("n1"), $("n2"), $("n3"), $("n4"), $("n5")];
+  const wires = [$("w1"), $("w2"), $("w3"), $("w4")];
+  nodes.forEach((n, i) => {
+    const p = ease(ph(t, 4.0 + i * 0.9, 0.55));
+    n.style.opacity = p; n.style.transform = `translateX(${(1 - p) * -30}px)`;
+  });
+  wires.forEach((w, i) => {
+    const p = clamp01(ph(t, 4.5 + i * 0.9, 0.5));
+    w.style.transform = `scaleY(${p})`;
+  });
+  if (t > 9.2) { nodes.forEach((n) => (n.style.opacity = 0)); wires.forEach((w) => (w.style.transform = "scaleY(0)")); }
+  if (t > 9.2) show($("s1"), 0);
+
+  /* S2 build bank 9.4–16.8 */
+  const o2 = 1 - clamp01((t - 16.3) / 0.5);
+  show($("s2"), t > 9.4 && t < 16.8 ? o2 : 0);
+  const pb = ease(ph(t, 10.4, 4.6));
+  $("pfill").style.width = (pb * 100).toFixed(1) + "%";
+  $("bankCount").textContent = Math.round(pb * 32);
+  $("plabel").textContent = pb < 0.45 ? "hunting Pinterest refs…" : pb < 0.85 ? "writing 30–50 prompts (LLM)…" : "bank ready — 32 prompts ✓";
+  $("s2cap").textContent = pb >= 0.99 ? "one click — and the bank builds itself" : "";
+
+  /* S3 suggestions 17–23.8 */
+  const on3 = t > 17 && t < 23.8;
+  show($("s3"), on3 ? 1 : 0);
+  rise($("c1"), clamp01(ph(t, 17.3, 0.7)), 40);
+  rise($("c2"), clamp01(ph(t, 18.0, 0.7)), 40);
+  $("ap1").style.opacity = clamp01(ph(t, 19.2, 0.35));
+  $("ap2").style.opacity = clamp01(ph(t, 20.4, 0.35));
+
+  /* S4 generating 24–31 */
+  const on4 = t > 24 && t < 31;
+  show($("s4"), on4 ? 1 : 0);
+  const gp = ph(t, 24.6, 3.6);
+  $("ringfill").style.strokeDashoffset = 515 * (1 - gp);
+  $("rpct").textContent = Math.round(gp * 100) + "%";
+  const ip = ease(ph(t, 28.6, 0.8));
+  $("gimg").style.opacity = ip;
+  $("gimg").style.transform = `scale(${0.92 + ip * 0.08})`;
+  $("gt1").style.opacity = clamp01(ph(t, 29.9, 0.4));
+
+  /* S5 pin 31.2–35 */
+  const on5 = t > 31.2 && t < 35;
+  show($("s5"), on5 ? 1 : 0);
+  rise($("pincard"), clamp01(ph(t, 31.3, 0.7)), 24);
+  $("pinbadge").style.opacity = clamp01(ph(t, 32.6, 0.4));
+
+  /* S6 outro 35.2–38 */
+  const o6 = clamp01(ph(t, 35.3, 0.7));
+  show($("s6"), t > 35 ? 1 : 0);
+  rise($("endt"), o6, 30);
+  fadeIn($("ends"), clamp01(ph(t, 36.0, 0.5)));
+  $("endmark").style.opacity = clamp01(ph(t, 35.9, 0.5));
+  $("endmark").style.transform = `scale(${0.7 + o6 * 0.3})`;
+};
+</script>
+</body>
+</html>

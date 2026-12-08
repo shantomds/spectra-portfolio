@@ -1,12 +1,14 @@
 {
   "name": "spectra-portfolio",
   "version": "1.0.0",
-  "description": "Spectra Studio portfolio — Sakib Hossen (Shanto)",
+  "description": "Spectra Studio portfolio \u2014 Sakib Hossen (Shanto)",
   "private": true,
   "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "wrangler pages dev .",
+    "preview": "npm run build && wrangler pages dev dist",
     "login": "wrangler login",
-    "deploy": "wrangler pages deploy . --project-name=spectra-portfolio --commit-dirty=true",
-    "dev": "wrangler pages dev ."
+    "deploy": "npm run build && wrangler pages deploy dist --project-name=spectra-portfolio --commit-dirty=true"
   },
   "repository": {
     "type": "git",

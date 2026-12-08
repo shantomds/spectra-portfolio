@@ -3,722 +3,386 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sakib Hossen (Shanto) | Creative Graphic Designer · Spectra Studio</title>
-  <meta name="description" content="Sakib Hossen (Shanto), also known as Steve — Creative graphic designer with 3+ years experience. Photo manipulation, posters, AI creative tools. Spectra Studio · Dhaka." />
-  <meta name="theme-color" content="#050507" />
-  <meta property="og:title" content="Sakib Hossen (Shanto) · Spectra Studio" />
-  <meta property="og:description" content="Creative graphic designer · Photo manipulation, posters, AI tools · 40+ clients" />
+  <title>STEVE — Md Sakib Hossen · Creative Designer &amp; Art Director, Dhaka</title>
+  <meta name="description" content="STEVE (Md Sakib Hossen) — creative designer and art director from Dhaka. Posters, photo manipulation, fashion editorial, AI creative workflows and brand identity. 40+ clients." />
+  <meta name="theme-color" content="#F6F4EF" />
+  <meta property="og:title" content="STEVE — Creative Designer, Dhaka" />
+  <meta property="og:description" content="Posters, photo manipulation, fashion editorial, AI workflows and branding. 40+ clients." />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/steve-portrait.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter+Tight:wght@400;500;600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/steve-illustrated.webp" type="image/webp" fetchpriority="high" />
+  <link rel="stylesheet" href="css/styles.css?v=26" />
   <link rel="icon" href="assets/brand/favicon-64.png" type="image/png" />
   <link rel="apple-touch-icon" href="assets/brand/logo.png" />
 </head>
-<body class="theme-dark-init">
+<body>
 
-  <!-- Scroll progress -->
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"><span></span></div>
+  <!-- Liquid-motion background blobs -->
+  <div class="liquid-bg" aria-hidden="true">
+    <div class="liquid-blob lb-purple"></div>
+    <div class="liquid-blob lb-green"></div>
+    <div class="liquid-blob lb-orange"></div>
+    <div class="liquid-blob lb-blue"></div>
+  </div>
 
-  <!-- Nav -->
-  <header class="nav" id="nav">
-    <div class="nav-inner">
-      <a href="#home" class="logo" aria-label="Spectra Studio home">
-        <img class="logo-mark" src="assets/brand/logo.png" alt="Spectra Studio SX monogram" width="36" height="36" />
-        <span class="logo-word">Spectra<em>Studio</em></span>
-      </a>
-
-      <nav class="nav-links" id="navLinks" aria-label="Primary">
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="top">
+    <div class="header-bar">
+      <a class="wordmark" href="#top">Portfolio</a>
+    <div class="visit-pill" id="visitCount" hidden><b>0</b>&nbsp;total visits</div>
+      <nav class="nav" id="primaryNav" aria-label="Primary">
         <a href="#about">About</a>
-        <a href="#dashboard">Dashboard</a>
-        <a href="#process">Process</a>
-        <a href="#about-me">Interests</a>
+        <a href="#education">Education</a>
+        <a href="#services">Services</a>
         <a href="#work">Work</a>
         <a href="#contact">Contact</a>
       </nav>
-
-      <div class="nav-actions">
-        <button type="button" class="mode-switch" id="themeToggle" aria-label="Switch light or dark mode" title="Day / Night mode">
-          <span class="mode-track">
-            <span class="mode-thumb" aria-hidden="true"></span>
-            <span class="mode-icon mode-sun" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-            </span>
-            <span class="mode-icon mode-moon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
-            </span>
-          </span>
-        </button>
-        <button type="button" class="btn btn-glass btn-sm calm-toggle" id="calmToggle" aria-pressed="false" title="Toggle calm mode">
-          <span class="calm-label">Calm</span>
-        </button>
-        <a class="btn btn-glass btn-sm" href="mailto:Shantomds422@gmail.com"><span class="hide-sm">Email</span><span class="show-sm">✉</span></a>
-        <a class="btn btn-primary btn-sm" href="https://wa.me/8801406313103?text=Hi%20Sakib%2C%20I%27d%20like%20to%20discuss%20a%20design%20project." target="_blank" rel="noopener">WhatsApp</a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" type="button">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
+      <a class="cta-pill" href="https://wa.me/8801406313103?text=Hi%20Sakib%2C%20I%27d%20like%20to%20discuss%20a%20design%20project." target="_blank" rel="noopener">
+        Start a project
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
     </div>
   </header>
 
-  <!-- Global atmosphere -->
-  <div class="cosmos" aria-hidden="true">
-    <canvas id="cosmosFx"></canvas>
-    <div class="cosmos-stars cosmos-stars-a"></div>
-    <div class="cosmos-stars cosmos-stars-b"></div>
-    <div class="nebula n1"></div>
-    <div class="nebula n2"></div>
-    <div class="nebula n3"></div>
-    <div class="meteor-field" id="meteorField" aria-hidden="true"></div>
-    <div class="float-particles" id="particles"></div>
-  </div>
+  <main>
 
-  <!-- Hero / About -->
-  <section class="section hero" id="home">
-    <div class="bg-scene" aria-hidden="true">
-      <canvas class="velaris" id="velaris"></canvas>
-      <div class="hero-grid-pattern"></div>
-      <svg class="line-art" viewBox="0 0 900 700" fill="none" preserveAspectRatio="xMidYMid slice">
-        <circle class="animation-line" cx="700" cy="160" r="120" stroke="rgba(140,91,255,.35)" stroke-width="1.2"/>
-        <circle class="animation-line" cx="700" cy="160" r="190" stroke="rgba(140,91,255,.18)" stroke-width="1"/>
-        <path class="animation-line" d="M-40 560 C 180 420, 340 640, 560 480 S 900 420, 980 500" stroke="rgba(192,132,252,.25)" stroke-width="1.2"/>
-        <path class="animation-line" d="M120 -40 C 200 180, 80 320, 200 520" stroke="rgba(255,255,255,.10)" stroke-width="1"/>
-      </svg>
-    </div>
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="heroTitle">
 
-    <div class="container hero-grid">
-      <div class="reveal">
-        <div class="hero-badge"><i></i> Open for creative projects · Spectra Studio</div>
-        <h1>Sakib Hossen <em>(Shanto)</em></h1>
-        <p class="hero-role grad-text" id="heroRole">Creative Graphic Designer</p>
-        <p class="lead" id="about">
-          I craft high-impact visuals — photo manipulation, multi-niche posters, fashion editorials,
-          and AI-powered creative systems. 3+ years and <strong class="text-accent">40+ clients</strong>
-          through <strong class="text-accent">Spectra Studio</strong>. Currently working as
-          <strong class="text-accent">Creative Executive</strong> at
-          <strong class="text-accent">XIC (X Index Companies)</strong> — X Ceramics Group &amp; X Bathware.
-          Based in Dhaka, Uttarkhan near Uttara.
-        </p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary btn-pulse" href="https://wa.me/8801406313103?text=Hi%20Sakib%2C%20I%27d%20like%20to%20discuss%20a%20design%20project." target="_blank" rel="noopener">Discuss a Project</a>
-          <a class="btn btn-glass" href="#work">View My Work</a>
-          <a class="btn btn-whatsapp" href="https://wa.me/8801406313103?text=Hi%20Sakib%2C%20I%20found%20your%20portfolio%20and%20want%20to%20chat." target="_blank" rel="noopener">Chat on WhatsApp</a>
+      <div class="hero-copy intro">
+        <p class="micro hero-kicker">Creative Artist</p>
+        <h1 class="display hero-title" id="heroTitle">
+          A creative designer<br><span class="display-soft">bending pixels into stories.</span>
+        </h1>
+        <p class="hero-sub">Posters, photo manipulation and fashion editorial for 40+ clients — crafted in Dhaka, moving at the speed of AI.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://wa.me/8801406313103?text=Hi%20Sakib%2C%20I%27d%20like%20to%20discuss%20a%20design%20project." target="_blank" rel="noopener">
+            Discuss a project
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-secondary" href="#work">
+            <span class="play-dot"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            View 30 works
+          </a>
         </div>
-        <div class="hero-stats">
-          <div><strong>3+</strong><span>Years</span></div>
-          <div><strong>40+</strong><span>Clients</span></div>
-          <div><strong>21</strong><span>Featured works</span></div>
-        </div>
-        <p class="reply-hint">Typical reply: <strong>under 24 hours</strong> · WhatsApp preferred</p>
+        <ul class="hero-stats">
+          <li><strong>3+</strong><span>Years</span></li>
+          <li><strong>40+</strong><span>Clients</span></li>
+          <li><strong>30</strong><span>Featured works</span></li>
+          <li><span class="avail-dot" aria-hidden="true"></span><span>Open for projects</span></li>
+        </ul>
       </div>
 
-      <aside class="hero-card glass reveal tilt" id="heroCard">
-        <div class="hero-photo">
-          <img class="profile-photo" src="assets/brand/profile.png" alt="Sakib Hossen (Shanto)" width="480" height="600" />
-          <div class="tag">Dhaka · Uttarkhan near Uttara<br />Spectra Studio · Brand Creative</div>
+      <div class="hero-stage intro-stage" aria-hidden="true">
+        <div class="hero-figure"><img src="assets/steve-illustrated.webp" alt="" width="1160" height="1160" fetchpriority="high" decoding="async" /></div>
+        <div class="glass-card gc-1">
+          <div class="chip g"><svg viewBox="0 0 24 24" fill="none" stroke="#223311" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h6"/></svg></div>
+          <h4>Posters that stop the scroll</h4>
+          <p>Film, event and campaign key art.</p>
         </div>
-        <div class="chip-float chip-a glass"><span class="chip-dot"></span>Open for projects</div>
-        <div class="chip-float chip-b glass">Reply &lt; 24h</div>
-        <div class="hero-meta">
-          <div><strong>3+</strong><span>Years experience</span></div>
-          <div><strong>40+</strong><span>Clients &amp; companies</span></div>
-          <div><strong>2023–26</strong><span>Active creative years</span></div>
-          <div><strong>BD</strong><span>Based in Dhaka</span></div>
+        <div class="glass-card gc-2">
+          <div class="chip p"><svg viewBox="0 0 24 24" fill="none" stroke="#2a1d5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></div>
+          <h4>Photo manipulation</h4>
+          <p>Composites that stay believable.</p>
         </div>
-      </aside>
-    </div>
+        <div class="glass-card gc-3">
+          <div class="chip o"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 6.6L21 11l-6.9 2.4L12 20l-2.1-6.6L3 11l6.9-2.4z"/></svg></div>
+          <h4>AI-powered speed</h4>
+          <p>More directions, same taste.</p>
+        </div>
+      </div>
+    </section>
 
-    <a class="scroll-hint" href="#dashboard" aria-label="Scroll to dashboard">
-      <span class="scroll-mouse" aria-hidden="true"><span></span></span>
-      <small>Scroll</small>
-    </a>
-  </section>
-
-  <!-- Dashboard -->
-  <section class="section" id="dashboard">
-    <div class="bg-scene" aria-hidden="true">
-      <div class="grid"></div>
-      <div class="orb orb-2"></div>
-      <div class="orb orb-3"></div>
-    </div>
-    <div class="container">
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about" aria-labelledby="aboutTitle">
       <div class="section-head reveal">
-        <div class="eyebrow">Inside the studio</div>
-        <h2>The Spectra system</h2>
-        <p>Where branding, design craft, and AI pipelines meet — a live look at the tools and rhythm behind every Spectra delivery.</p>
+        <p class="kicker kicker-lg" id="aboutTitle">01 · About</p>
+        <h2 class="sr-only">About</h2>
       </div>
+      <div class="about-grid">
+        <figure class="sel-frame reveal" aria-label="Portrait of Steve">
+          <div class="sf-photo"><img src="assets/about-portrait.webp" alt="Portrait of Sakib Hossen (Steve)" width="900" height="737" loading="lazy" decoding="async" /></div>
+          <span class="sf-handle h-tl"></span><span class="sf-handle h-tr"></span><span class="sf-handle h-bl"></span><span class="sf-handle h-br"></span>
+        </figure>
 
-      <div class="globe-showcase glass reveal" aria-hidden="true">
-        <div class="globe-copy">
-          <h3>Creative orbit</h3>
-          <p>Design that moves across brands, screens, and stories — from Dhaka to wherever your product needs to land.</p>
-        </div>
-        <canvas class="thinking-orb globe-orb" data-state="solving" data-size="300" role="img" aria-label="Solving orb"></canvas>
-      </div>
+        <div class="about-copy reveal">
+          <p>Hi, I’m <b>Sakib Hossen (Shanto)</b>, also known as Steve — a creative artist and designer based in Dhaka, Bangladesh.</p>
+          <p>Since 2023, I’ve worked with clients across different countries and marketplaces, turning ideas into visual stories. I currently serve as a <b>Creative Executive at XIC</b>, the parent company of X Ceramics Group, X Bathware, Index Agro Industrial Limited, and other businesses. My work spans brand concepts, visual design, promotional campaigns, and reels, bringing together creativity and purpose to help brands connect with their audiences.</p>
+          <p>Alongside my design work, I build AI automation tools to simplify daily tasks and create more room for experimentation. I’m always exploring how design, storytelling, and technology can come together to make something meaningful.</p>
 
-      <div class="dash-grid reveal">
-        <div class="dash-left">
-          <div class="dash-main glass spotlight">
-            <div class="dash-top">
-              <h3>Spectra Control Panel</h3>
-              <div class="dash-top-right">
-                <span class="dash-clock" id="dashClock" title="Local time in Dhaka">--:--:--</span>
-                <div class="status-pill"><i></i> Available · limited seats</div>
-              </div>
-            </div>
-
-            <div class="metrics" id="metrics">
-              <div class="metric">
-                <svg class="spark" viewBox="0 0 80 26" preserveAspectRatio="none" aria-hidden="true"><path d="M2 22 L14 18 L26 20 L38 12 L50 15 L62 8 L78 4"/></svg>
-                <strong class="count-up" data-target="3" data-suffix="+">0</strong><span>Years experience</span>
-              </div>
-              <div class="metric">
-                <svg class="spark" viewBox="0 0 80 26" preserveAspectRatio="none" aria-hidden="true"><path d="M2 20 L14 16 L26 17 L38 10 L50 12 L62 6 L78 3"/></svg>
-                <strong class="count-up" data-target="40" data-suffix="+">0</strong><span>Clients served</span>
-              </div>
-              <div class="metric">
-                <svg class="spark" viewBox="0 0 80 26" preserveAspectRatio="none" aria-hidden="true"><path d="M2 23 L14 19 L26 21 L38 14 L50 13 L62 9 L78 5"/></svg>
-                <strong class="count-up" data-target="21" data-suffix="+">0</strong><span>Featured works here</span>
-              </div>
-            </div>
-
-            <div class="chart-box">
-              <div class="bars bars-live" id="liveBars" aria-hidden="true">
-                <span style="--h:45%; --d:0s"></span>
-                <span style="--h:62%; --d:0.15s"></span>
-                <span style="--h:50%; --d:0.3s"></span>
-                <span style="--h:78%; --d:0.45s"></span>
-                <span style="--h:68%; --d:0.6s"></span>
-                <span style="--h:90%; --d:0.75s"></span>
-                <span style="--h:72%; --d:0.9s"></span>
-              </div>
-              <div class="bar-labels">
-                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
-              </div>
-              <div class="pulse-box" aria-hidden="true">
-                <svg viewBox="0 0 300 40" preserveAspectRatio="none"><polyline id="pulseWave" points="" /></svg>
-              </div>
-            </div>
+          <div class="tiles">
+            <div class="tile-wrap"><img class="tile-png" src="assets/icons/ps.webp" alt="Adobe Photoshop" loading="lazy" decoding="async" width="66" height="66"></div>
+            <div class="tile-wrap"><img class="tile-png" src="assets/icons/ai.webp" alt="Adobe Illustrator" loading="lazy" decoding="async" width="66" height="66"></div>
+            <div class="tile-wrap"><img class="tile-png" src="assets/icons/ae.webp" alt="Adobe After Effects" loading="lazy" decoding="async" width="66" height="66"></div>
+            <div class="tile-wrap"><img class="tile-png" src="assets/icons/pr.webp" alt="Adobe Premiere Pro" loading="lazy" decoding="async" width="66" height="66"></div>
+            <div class="tile-wrap"><img class="tile-png" src="assets/icons/code.webp" alt="Vibe coding tools" loading="lazy" decoding="async" width="66" height="66"></div>
+            <div class="tile-wrap"><img class="tile-png" src="assets/icons/comfy.webp" alt="ComfyUI" loading="lazy" decoding="async" width="66" height="66"></div>
           </div>
 
-          <div class="side-card glass spotlight">
-            <h4>Expertise</h4>
-            <div class="tag-row">
-              <span class="tag pulse-chip">Photo Manipulation</span>
-              <span class="tag pulse-chip">All-niche Posters</span>
-              <span class="tag pulse-chip">Fashion Editorial</span>
-              <span class="tag pulse-chip">Thumbnails</span>
-              <span class="tag pulse-chip">Brand Campaigns</span>
+          <div class="about-lists">
+            <div>
+              <p class="micro list-head">Experience &amp; Extracurricular</p>
+              <ul>
+                <li><strong>XIC — X Index Companies</strong><span>Creative Executive · 2026-May — present</span></li>
+                <li><strong>Spectra Studio (Personal Branding)</strong><span>Founder · 2023 — present</span></li>
+                <li><strong>Prothom Alo Bondhushava</strong><span>Since 2025</span></li>
+              </ul>
             </div>
           </div>
         </div>
-
-        <div class="dash-side">
-          <div class="side-card glass spotlight">
-            <h4>Core tools · load</h4>
-            <div class="skill" style="--val:95%"><span>Photoshop</span><span class="skill-bar"><i></i></span><em>95</em></div>
-            <div class="skill" style="--val:90%"><span>Illustrator</span><span class="skill-bar"><i></i></span><em>90</em></div>
-            <div class="skill" style="--val:78%"><span>After Effects</span><span class="skill-bar"><i></i></span><em>78</em></div>
-            <div class="skill" style="--val:88%"><span>AI Creative</span><span class="skill-bar"><i></i></span><em>88</em></div>
-            <div class="skill" style="--val:82%"><span>AI-assisted Coding</span><span class="skill-bar"><i></i></span><em>82</em></div>
-            <div class="skill" style="--val:92%"><span>Vibe Coding</span><span class="skill-bar"><i></i></span><em>92</em></div>
-          </div>
-        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Experience -->
-  <section class="section" id="experience">
-    <div class="bg-scene" aria-hidden="true">
-      <div class="orb orb-1" style="opacity:.35"></div>
-    </div>
-    <div class="container">
+    <!-- ============ EDUCATION (journey cards) ============ -->
+    <section class="section education" id="education" aria-labelledby="eduTitle">
       <div class="section-head reveal">
-        <div class="eyebrow">Career path</div>
-        <h2>Work experience</h2>
-        <p>Building Spectra Studio while shipping design for brands and creators.</p>
+        <p class="kicker kicker-lg" id="eduTitle">02 · Education</p>
+        <h2 class="sr-only">Education</h2>
       </div>
-
-      <div class="timeline">
-        <article class="exp-card glass reveal">
-          <div class="exp-year">Present</div>
-          <div>
-            <h3>XIC (X Index Companies)</h3>
-            <div class="role">Creative Executive</div>
-            <p>
-              Leading creative execution for brand and marketing visuals — primarily supporting
-              <strong class="text-accent">X Ceramics Group</strong> and
-              <strong class="text-accent">X Bathware</strong> with campaign design, product communication,
-              and polished corporate creatives.
-            </p>
-            <div class="exp-tags">
-              <span class="chip">Creative Executive</span>
-              <span class="chip">Brand campaigns</span>
-              <span class="chip">Corporate design</span>
-            </div>
+      <div class="journey">
+        <svg class="j-path" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M180 300 C 240 200, 330 172, 420 200 S 600 330, 690 300 S 830 220, 860 300" />
+        </svg>
+        <div class="j-cards">
+          <div class="jcard jc-1 reveal">
+            <div class="pin" aria-hidden="true"></div>
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></div>
+            <h5>HSC — Science</h5>
+            <p>Uttarkhan Union Technical School · 2023 · GPA 3.83</p>
           </div>
-        </article>
-
-        <article class="exp-card glass reveal">
-          <div class="exp-year">2023–Now</div>
-          <div>
-            <h3>Spectra Studio</h3>
-            <div class="role">Founder · Creative Graphic Designer</div>
-            <p>
-              Delivered work for <strong class="text-accent">40+ clients and companies</strong> across
-              photo manipulation, multi-niche posters, fashion editorials, YouTube thumbnails,
-              and AI-assisted creative production. Continuously refining a signature Spectra visual style.
-            </p>
-            <div class="exp-tags">
-              <span class="chip">40+ clients</span>
-              <span class="chip">Posters</span>
-              <span class="chip">Manipulation</span>
-              <span class="chip">AI workflows</span>
-            </div>
+          <div class="jcard jc-2 reveal">
+            <div class="pin" aria-hidden="true"></div>
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></div>
+            <h5>Psychology — Honours</h5>
+            <p>Mohammadpur Kendriya College · ongoing</p>
           </div>
-        </article>
-      </div>
-
-      <div class="edu-grid">
-        <div class="edu-card glass reveal">
-          <div class="edu-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-              <path d="M12 3 2 8l10 5 10-5-10-5Z"/>
-              <path d="M6 10.5V16c0 .8 2.7 3 6 3s6-2.2 6-3v-5.5"/>
-              <path d="M22 8v8"/>
-            </svg>
-          </div>
-          <div>
-            <h4>HSC · 2023</h4>
-            <p>Uttarkhan Union Technical School and College · GPA <strong class="text-accent">3.83 / 5.0</strong></p>
-          </div>
-        </div>
-        <div class="edu-card glass reveal">
-          <div class="edu-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
-              <path d="M8 7h8M8 11h6"/>
-            </svg>
-          </div>
-          <div>
-            <h4>Honours · Ongoing</h4>
-            <p>Mohammadpur Kendrya College · Psychology Department</p>
+          <div class="jcard jc-3 reveal">
+            <div class="pin" aria-hidden="true"></div>
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></div>
+            <h5>Mastering Photoshop</h5>
+            <p>Nextory Mastering Photoshop Batch 4</p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Process -->
-  <section class="section" id="process">
-    <div class="bg-scene" aria-hidden="true">
-      <div class="orb orb-2" style="opacity:.3"></div>
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track"><span>Brand visuals</span><i class="st">✦</i><span>Posters</span><i class="st">✦</i><span>Product storytelling</span><i class="st">✦</i><span>Motion design</span><i class="st">✦</i><span>Packaging</span><i class="st">✦</i><span>AI workflows</span><i class="st">✦</i><span>Brand visuals</span><i class="st">✦</i><span>Posters</span><i class="st">✦</i><span>Product storytelling</span><i class="st">✦</i><span>Motion design</span><i class="st">✦</i><span>Packaging</span><i class="st">✦</i><span>AI workflows</span><i class="st">✦</i><span>Brand visuals</span><i class="st">✦</i><span>Posters</span><i class="st">✦</i><span>Product storytelling</span><i class="st">✦</i><span>Motion design</span><i class="st">✦</i><span>Packaging</span><i class="st">✦</i><span>AI workflows</span><i class="st">✦</i><span>Brand visuals</span><i class="st">✦</i><span>Posters</span><i class="st">✦</i><span>Product storytelling</span><i class="st">✦</i><span>Motion design</span><i class="st">✦</i><span>Packaging</span><i class="st">✦</i><span>AI workflows</span><i class="st">✦</i></div>
     </div>
-    <div class="container">
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section services" id="services" aria-labelledby="servicesTitle">
       <div class="section-head reveal">
-        <div class="eyebrow">How we work</div>
-        <h2>Simple process · clear delivery</h2>
-        <p>A productized creative flow — so you always know what happens next.</p>
+        <p class="kicker">03 · Services</p>
+        <h2 id="servicesTitle">What I do</h2>
       </div>
-
-      <div class="process-grid">
-        <article class="process-card glass reveal">
-          <div class="process-num">01</div>
-          <h3>Brief</h3>
-          <p>You share goals, references, deadline, and where the design will be used. WhatsApp is enough to start.</p>
-        </article>
-        <article class="process-card glass reveal">
-          <div class="process-num">02</div>
-          <h3>Concept</h3>
-          <p>I explore direction, mood, and layout options — aligned to your brand and audience.</p>
-        </article>
-        <article class="process-card glass reveal">
-          <div class="process-num">03</div>
-          <h3>Design</h3>
-          <p>Full execution in Photoshop / Illustrator / After Effects, with AI-assisted speed where it helps quality.</p>
-        </article>
-        <article class="process-card glass reveal">
-          <div class="process-num">04</div>
-          <h3>Delivery</h3>
-          <p>Final files, revisions as agreed, and export formats ready for print, social, or web.</p>
-        </article>
-      </div>
-
-      <div class="toolkit-showcase glass reveal">
-        <div class="toolkit-head">
-          <span class="tools-proof-label">Core toolkit</span>
-          <h3>The stack behind every Spectra delivery</h3>
-          <p>Industry tools I use daily — craft first, AI when it multiplies speed and options.</p>
+      <div class="blobfield reveal">
+        <div class="blob g"></div><div class="blob p"></div><div class="blob o"></div><div class="blob b"></div>
+        <div class="glass-grid">
+          <div class="gcard">
+            <div class="chip g"><svg viewBox="0 0 24 24" fill="none" stroke="#223311" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h6"/></svg></div>
+            <h4>Poster design</h4>
+            <p>Film &amp; event posters · social campaigns · print-ready files.</p>
+          </div>
+          <div class="gcard">
+            <div class="chip p"><svg viewBox="0 0 24 24" fill="none" stroke="#2a1d5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></div>
+            <h4>Photo manipulation</h4>
+            <p>Composites · retouch &amp; grade · cinematic key art.</p>
+          </div>
+          <div class="gcard">
+            <div class="chip o"><svg viewBox="0 0 24 24" fill="none" stroke="#5c3a10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7-4-4-7 7v4h4zM15 8l1.5-1.5a2.1 2.1 0 0 1 3 3L18 11"/></svg></div>
+            <h4>Fashion editorial</h4>
+            <p>Lookbooks · editorial layouts · brand imagery.</p>
+          </div>
+          <div class="gcard">
+            <div class="chip b"><svg viewBox="0 0 24 24" fill="none" stroke="#0a2540" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></div>
+            <h4>Brand identity</h4>
+            <p>Marks &amp; systems · campaign visuals · thumbnails.</p>
+          </div>
+          <div class="gcard">
+            <div class="chip l"><svg viewBox="0 0 24 24" fill="none" stroke="#2a1d5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.1 6.6L21 11l-6.9 2.4L12 20l-2.1-6.6L3 11l6.9-2.4z"/></svg></div>
+            <h4>AI creative workflows</h4>
+            <p>Ideation pipelines · AI-assisted production · vibe-coded tools.</p>
+          </div>
         </div>
-        <div class="toolkit-grid">
-          <article class="toolkit-card">
-            <div class="toolkit-icon ps" aria-hidden="true">Ps</div>
-            <h4>Photoshop</h4>
-            <p>Photo manipulation, composites, poster finish, color grade.</p>
-          </article>
-          <article class="toolkit-card">
-            <div class="toolkit-icon ai" aria-hidden="true">Ai</div>
-            <h4>Illustrator</h4>
-            <p>Vector branding, type layouts, clean scalable graphics.</p>
-          </article>
-          <article class="toolkit-card">
-            <div class="toolkit-icon ae" aria-hidden="true">Ae</div>
-            <h4>After Effects</h4>
-            <p>Motion accents, animated creatives, social-ready loops.</p>
-          </article>
-          <article class="toolkit-card">
-            <div class="toolkit-icon vc" aria-hidden="true">Vc</div>
-            <h4>Vibe Coding</h4>
-            <p>AI-paired development — describe it, shape it, ship it. Sites, tools &amp; automations.</p>
-          </article>
-          <article class="toolkit-card toolkit-card-hot">
-            <div class="toolkit-icon ai-tools" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"/></svg>
-            </div>
-            <h4>AI creative tools</h4>
-            <p>Faster ideation &amp; production — more options, same design control.</p>
-          </article>
-        </div>
-        <p class="tools-proof-note toolkit-foot">Professional craft first · AI-assisted production = faster revisions and more options in less time.</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Interests -->
-  <section class="section" id="about-me">
-    <div class="bg-scene" aria-hidden="true">
-      <div class="orb orb-3" style="opacity:.28"></div>
-    </div>
-    <div class="container">
+    <!-- ============ WORK ============ -->
+    <section class="section work" id="work" aria-labelledby="workTitle">
       <div class="section-head reveal">
-        <div class="eyebrow">Beyond the desk</div>
-        <h2>Interests &amp; energy</h2>
-        <p>What fuels the work when I’m not shipping client files.</p>
+        <p class="kicker">04 · Selected work</p>
+        <h2 id="workTitle" class="work-title-display">Carousel<br><em>Cinematic Poster</em></h2>
       </div>
+      <div class="selected-gallery" id="workGalleryCanvas" role="region" aria-label="Selected works — drag to explore, click a poster to open it"></div>
 
-      <div class="interest-grid">
-        <article class="interest-card glass reveal">
-          <div class="interest-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>
+      <p class="proj-row-label micro">Campaigns — click a project to view the full work</p>
+      <div class="proj-grid reveal">
+        <a class="proj-card" href="projects/salt-n-paper.html">
+          <div class="proj-media"><img src="assets/campaign/salt-kv.webp" alt="Salt N Pepper — Homo Stair campaign for X Ceramics Group" loading="lazy" decoding="async" width="1800" height="1013"></div>
+          <div class="proj-meta">
+            <p class="p-kicker">Campaign · X Ceramics Group</p>
+            <p class="p-name">Salt N Pepper <em>Homo Stair</em></p>
           </div>
-          <h3>Photography</h3>
-          <p>Chasing light, frames, and real-world texture — training the eye that makes every design feel more alive.</p>
-        </article>
-        <article class="interest-card glass reveal">
-          <div class="interest-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"/><path d="M19 3l.8 2.2L22 6l-2.2.8L19 9l-.8-2.2L16 6l2.2-.8L19 3z"/></svg>
+        </a>
+        <a class="proj-card" href="projects/cheer-for-your-champion.html">
+          <div class="proj-media"><img src="assets/campaign/fifa-kv.webp" alt="Cheer For Your Champion — X Bathware FIFA campaign" loading="lazy" decoding="async" width="953" height="536"></div>
+          <div class="proj-meta">
+            <p class="p-kicker">Campaign · X Bathware</p>
+            <p class="p-name">Cheer For Your <em>Champion</em></p>
           </div>
-          <h3>AI experiments</h3>
-          <p>Exploring new AI workflows for ideation, speed, and wild concepts — always with human taste in the final call.</p>
-        </article>
-        <article class="interest-card glass reveal">
-          <div class="interest-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 9h12M6 9a2 2 0 0 0-2 2v3a2 2 0 0 0 4 0v-3H6zM18 9a2 2 0 0 1 2 2v3a2 2 0 0 1-4 0v-3h2z"/><path d="M8 6.5 9 4M16 6.5 15 4"/></svg>
-          </div>
-          <h3>Gaming</h3>
-          <p>Worlds, UI, and storytelling in games keep my visual instincts sharp and my creative instincts playful.</p>
-        </article>
-        <article class="interest-card glass reveal">
-          <div class="interest-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 12l20-8-4 8 4 8-20-8z"/><path d="M8 12h.01M12 12h.01"/></svg>
-          </div>
-          <h3>Tour &amp; travel</h3>
-          <p>New places, new color palettes, new people — travel refills the mood boards no stock site can match.</p>
-        </article>
-        <article class="interest-card glass reveal interest-card-wide">
-          <div class="interest-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>
-          </div>
-          <h3>Quick learner · always leveling up</h3>
-          <p>I pick up tools and techniques fast, and I like learning a lot — new software, trends, and workflows so Spectra stays ahead, not average.</p>
-        </article>
+        </a>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Work -->
-  <section class="section" id="work">
-    <div class="bg-scene" aria-hidden="true">
-      <div class="mesh"></div>
-    </div>
-    <div class="container">
+    <!-- ============ MOTION — 3D circular video gallery ============
+         Videos are hosted locally; click a card to bring it to front and play. -->
+    <section class="section motion" id="motion" aria-labelledby="motionTitle">
       <div class="section-head reveal">
-        <div class="eyebrow">Selected work</div>
-        <h2>Work showcase</h2>
-        <p>Real projects from my portfolio folder — posters, fashion, system ads, and thumbnails.</p>
+        <p class="kicker kicker-lg" id="motionTitle">05 · Motion</p>
+        <h2 class="sr-only">Motion &amp; reels</h2>
       </div>
-
-      <div class="filters reveal" role="tablist" aria-label="Filter work">
-        <button class="filter-btn active" data-filter="all" type="button">All</button>
-        <button class="filter-btn" data-filter="poster" type="button">Posters</button>
-        <button class="filter-btn" data-filter="fashion" type="button">Fashion</button>
-        <button class="filter-btn" data-filter="system" type="button">System / Brand</button>
-        <button class="filter-btn" data-filter="thumb" type="button">Thumbnails</button>
-      </div>
-
-      <div class="coverflow-wrap reveal">
-        <div class="coverflow" id="coverflow" tabindex="0" aria-roledescription="carousel" aria-label="Work showcase — use arrow keys to browse">
-        <!-- Posters -->
-        <article class="work-card" data-cat="poster" data-title="Daredevil — Born Again" data-desc="Cinematic fanmade poster with Spectra Studio branding. Shattered mask, crimson grade, premium movie-title treatment.">
-          <div class="thumb"><img src="assets/work/P1.jpg" alt="Daredevil Born Again poster" loading="lazy" /></div>
-          <div class="body"><div class="cat">Poster</div><h3>Daredevil — Born Again</h3><p>Cinematic fanmade poster</p></div>
-        </article>
-        <article class="work-card" data-cat="poster" data-title="Loki — God of Mischief" data-desc="Illustrated character poster with electric green energy, glowing hands, and Spectra Studio credit lockup.">
-          <div class="thumb"><img src="assets/work/P2.jpg" alt="Loki poster by Spectra Studio" loading="lazy" /></div>
-          <div class="body"><div class="cat">Poster</div><h3>Loki — God of Mischief</h3><p>Electric illustrated character art</p></div>
-        </article>
-        <article class="work-card" data-cat="poster" data-title="Moon Knight" data-desc="Desert-moon cinematic key art. Hooded silhouette, glowing eyes, golden grade with premium title treatment.">
-          <div class="thumb"><img src="assets/work/P3.jpg" alt="Moon Knight poster" loading="lazy" /></div>
-          <div class="body"><div class="cat">Poster</div><h3>Moon Knight</h3><p>Desert-moon key art</p></div>
-        </article>
-        <article class="work-card" data-cat="poster" data-title="Astronaut Drift" data-desc="Surreal composite: astronaut floating above a mountain lake — split above/below water, cinematic light.">
-          <div class="thumb"><img src="assets/work/P4.jpg" alt="Astronaut Drift surreal poster" loading="lazy" /></div>
-          <div class="body"><div class="cat">Poster</div><h3>Astronaut Drift</h3><p>Surreal landscape composite</p></div>
-        </article>
-        <article class="work-card" data-cat="poster" data-title="Aurora Lift" data-desc="Astronaut lifted by glowing balloons under aurora and shooting stars — dreamlike space fantasy.">
-          <div class="thumb"><img src="assets/work/P5.jpg" alt="Aurora Lift space fantasy poster" loading="lazy" /></div>
-          <div class="body"><div class="cat">Poster</div><h3>Aurora Lift</h3><p>Space fantasy visual</p></div>
-        </article>
-        <article class="work-card" data-cat="poster" data-title="Dune — Fanmade" data-desc="Epic sandstorm portrait poster with blue eyes motif, desert worm energy, and film-title lockup.">
-          <div class="thumb"><img src="assets/work/P6.jpg" alt="Dune fanmade poster" loading="lazy" /></div>
-          <div class="body"><div class="cat">Poster</div><h3>Dune — Fanmade</h3><p>Epic desert film poster</p></div>
-        </article>
-        <article class="work-card" data-cat="poster" data-title="Spider Noir" data-desc="Monochrome noir tribute — a trench-coated figure swinging through a rain-soaked city, spiderweb anchor and classic detective-mystery mood.">
-          <div class="thumb"><img src="assets/work/spider-noir.jpg" alt="Spider Noir monochrome poster" loading="lazy" /></div>
-          <div class="body"><div class="cat">Poster</div><h3>Spider Noir</h3><p>Monochrome noir tribute</p></div>
-        </article>
-        <article class="work-card" data-cat="poster" data-title="Find Your Will" data-desc="Surreal key art — a lone figure walking toward a glowing triangular portal with a floating stone head, warm orange against cool gray.">
-          <div class="thumb"><img src="assets/work/find-your-will.jpg" alt="Find Your Will surreal poster" loading="lazy" /></div>
-          <div class="body"><div class="cat">Poster</div><h3>Find Your Will</h3><p>Surreal portal key art</p></div>
-        </article>
-        <article class="work-card" data-cat="poster" data-title="Portal Spot" data-desc="Cinematic fantasy poster — a cloaked figure before a glowing cracked crystal, misty atmosphere in warm orange and deep teal.">
-          <div class="thumb"><img src="assets/work/portal-spot.jpg" alt="Portal Spot fantasy poster" loading="lazy" /></div>
-          <div class="body"><div class="cat">Poster</div><h3>Portal Spot</h3><p>Cinematic fantasy crystal</p></div>
-        </article>
-
-        <!-- Fashion -->
-        <article class="work-card" data-cat="fashion" data-title="Mocha Drape" data-desc="Quiet luxury editorial — elegant off-shoulder silhouette, warm mocha grade, minimal brand type.">
-          <div class="thumb"><img src="assets/work/F1.jpg" alt="Mocha Drape fashion editorial" loading="lazy" /></div>
-          <div class="body"><div class="cat">Fashion</div><h3>Mocha Drape</h3><p>Quiet luxury editorial</p></div>
-        </article>
-        <article class="work-card" data-cat="fashion" data-title="Quiet Precision" data-desc="Modern tailoring editorial — soft neutrals, structured cape coat, elegance / purity / minimalism.">
-          <div class="thumb"><img src="assets/work/F2.jpg" alt="Quiet Precision fashion editorial" loading="lazy" /></div>
-          <div class="body"><div class="cat">Fashion</div><h3>Quiet Precision</h3><p>Modern tailoring lookbook</p></div>
-        </article>
-        <article class="work-card" data-cat="fashion" data-title="Essence — Soft Structure" data-desc="Elevated everyday tailoring — layered shirt detail, muted neutrals, minimal expression.">
-          <div class="thumb"><img src="assets/work/F3.jpg" alt="Essence Soft Structure fashion" loading="lazy" /></div>
-          <div class="body"><div class="cat">Fashion</div><h3>Essence — Soft Structure</h3><p>Minimal elevated essentials</p></div>
-        </article>
-        <article class="work-card" data-cat="fashion" data-title="Pure Form" data-desc="Contemporary wrap blouse editorial — precision, fluidity, and a quiet modern statement.">
-          <div class="thumb"><img src="assets/work/F4.jpg" alt="Pure Form fashion editorial" loading="lazy" /></div>
-          <div class="body"><div class="cat">Fashion</div><h3>Pure Form</h3><p>Modern femininity study</p></div>
-        </article>
-        <article class="work-card" data-cat="fashion" data-title="Earth Tones" data-desc="Relaxed tailoring meets elevated comfort — cropped hoodie set in warm earth palette.">
-          <div class="thumb"><img src="assets/work/F5.jpg" alt="Earth Tones fashion editorial" loading="lazy" /></div>
-          <div class="body"><div class="cat">Fashion</div><h3>Earth Tones</h3><p>Relaxed luxury lounge set</p></div>
-        </article>
-
-        <!-- System / Brand -->
-        <article class="work-card" data-cat="system" data-title="Let’s Build Your System" data-desc="Strategy brand visual — chrome chess queen, growth charts, purple tech grade for founders.">
-          <div class="thumb"><img src="assets/work/1.jpg" alt="Lets Build Your System" loading="lazy" /></div>
-          <div class="body"><div class="cat">System / Brand</div><h3>Let’s Build Your System</h3><p>Founder strategy visual</p></div>
-        </article>
-        <article class="work-card" data-cat="system" data-title="Nexora AI — Automate Workflow" data-desc="SaaS product ad: stop doing work a machine can do — cute bot character, purple grid glow.">
-          <div class="thumb"><img src="assets/work/2.jpg" alt="Nexora AI Automate Workflow" loading="lazy" /></div>
-          <div class="body"><div class="cat">System / Brand</div><h3>Nexora AI — Automate Workflow</h3><p>AI product campaign</p></div>
-        </article>
-        <article class="work-card" data-cat="system" data-title="If It Repeats, Automate It" data-desc="Infinity-loop 3D visual for Nexora AI — save time, reduce errors, scale operations.">
-          <div class="thumb"><img src="assets/work/3.jpg" alt="If It Repeats Automate It" loading="lazy" /></div>
-          <div class="body"><div class="cat">System / Brand</div><h3>If It Repeats, Automate It</h3><p>Automation infinity visual</p></div>
-        </article>
-        <article class="work-card" data-cat="system" data-title="Your Business Runs on Systems" data-desc="Wireframe hand + diamond product moment — we build systems for scaling businesses.">
-          <div class="thumb"><img src="assets/work/4.jpg" alt="Your Business Runs on Systems" loading="lazy" /></div>
-          <div class="body"><div class="cat">System / Brand</div><h3>Your Business Runs on Systems</h3><p>Systems product ad</p></div>
-        </article>
-        <article class="work-card" data-cat="system" data-title="Automation Is the New Productivity" data-desc="VR headset silhouette campaign — manual work doesn’t scale; automation does.">
-          <div class="thumb"><img src="assets/work/5.jpg" alt="Automation Is the New Productivity" loading="lazy" /></div>
-          <div class="body"><div class="cat">System / Brand</div><h3>Automation Is the New Productivity</h3><p>Future-of-work visual</p></div>
-        </article>
-
-        <!-- Thumbnails -->
-        <article class="work-card" data-cat="thumb" data-title="Boxing Face-Off Thumbnail" data-desc="YouTube thumbnail: sketch → full cinematic boxers — high CTR before/after process piece.">
-          <div class="thumb"><img src="assets/work/T1.jpg" alt="Boxing Face-Off YouTube thumbnail" loading="lazy" /></div>
-          <div class="body"><div class="cat">Thumbnail</div><h3>Boxing Face-Off Thumbnail</h3><p>Sketch → cinematic finish</p></div>
-        </article>
-        <article class="work-card" data-cat="thumb" data-title="Giant in the Village" data-desc="YouTube thumbnail: sketch-to-final giant character tied down by villagers — scale comedy concept.">
-          <div class="thumb"><img src="assets/work/T2.jpg" alt="Giant in the Village YouTube thumbnail" loading="lazy" /></div>
-          <div class="body"><div class="cat">Thumbnail</div><h3>Giant in the Village</h3><p>Scale comedy thumbnail</p></div>
-        </article>
+      <div class="cgallery">
+        <div class="cg-stage" id="cgStage">
+          <div class="cg-ring" id="cgRing"></div>
         </div>
-        <div class="cf-meta"><span id="cfCounter">1 / 21</span><small>swipe or drag to explore</small></div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- Contact -->
-  <section class="section" id="contact">
-    <div class="bg-scene" aria-hidden="true">
-      <div class="arc" style="opacity:.5"></div>
-      <div class="orb orb-2"></div>
-    </div>
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="eyebrow">Get in touch</div>
-        <h2 class="grad-text">Let’s build something bold</h2>
-        <p>WhatsApp is fastest · <strong class="text-accent">Typical reply: under 24 hours</strong></p>
-      </div>
-
-      <div class="contact-wrap">
-        <div class="contact-card glass reveal">
-          <h3>Contact Sakib</h3>
-          <p>
-            Sakib Hossen (Shanto) · also known as Steve · Spectra Studio<br />
-            Dhaka, Uttarkhan near Uttara
-          </p>
-          <div class="reply-badge">
-            <i></i> Typical reply: under 24 hours
-          </div>
-          <div class="contact-actions">
-            <a class="btn btn-whatsapp" href="https://wa.me/8801406313103?text=Hi%20Sakib%2C%20I%20found%20your%20portfolio%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp +8801406313103</a>
-            <a class="btn btn-primary" href="mailto:Shantomds422@gmail.com?subject=Design%20project%20inquiry%20%7C%20Spectra%20Studio&body=Hi%20Sakib%2C%0A%0AMy%20name%3A%0AProject%20type%3A%0ADeadline%3A%0ABudget%20range%3A%0A%0ADetails%3A%0A">Email Me</a>
-            <a class="btn btn-glass" href="https://www.behance.net/shantoahmed0" target="_blank" rel="noopener">Behance</a>
-          </div>
-          <div class="socials socials-modern" aria-label="Social links">
-            <a class="soc soc-fb" href="https://www.facebook.com/itssteve.meta2" target="_blank" rel="noopener" title="Facebook · Steve">
-              <span class="soc-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H6v4h3v8h4v-8h3.1l.9-4H13V9c0-.6.4-1 1-1z"/></svg>
-              </span>
-              <span class="soc-meta"><strong>Steve</strong><small>Facebook</small></span>
-            </a>
-            <a class="soc soc-studio" href="https://www.facebook.com/SpectrastudioX" target="_blank" rel="noopener" title="Spectra Studio page">
-              <span class="soc-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M12 3 4 7.5V16.5L12 21l8-4.5V7.5L12 3zm0 2.2 5.5 3.1v6.4L12 17.8l-5.5-3.1V8.3L12 5.2z"/></svg>
-              </span>
-              <span class="soc-meta"><strong>Spectra</strong><small>Studio page</small></span>
-            </a>
-            <a class="soc soc-be" href="https://www.behance.net/shantoahmed0" target="_blank" rel="noopener" title="Behance">
-              <span class="soc-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M8.5 12.5c.9 0 1.5-.5 1.5-1.3S9.4 10 8.5 10H6.2v2.5H8.5zM8.3 14.8H6.2V17H8.4c1 0 1.6-.5 1.6-1.2 0-.8-.7-1-1.7-1zM20.2 11.2c-.4-1.7-1.7-2.8-3.7-2.8-2.4 0-4.1 1.7-4.1 4.3 0 2.7 1.7 4.3 4.2 4.3 1.9 0 3.3-1 3.7-2.6h-2.1c-.2.5-.8.8-1.5.8-1.1 0-1.8-.8-1.9-2h5.5c0-.3.1-.7.1-1zm-5.4-.3c.2-1 .9-1.6 1.8-1.6 1 0 1.6.6 1.7 1.6h-3.5zM4 6h5.3c2 0 3.5 1.1 3.5 3 0 1.3-.7 2.3-1.8 2.8 1.4.5 2.2 1.7 2.2 3.2 0 2.2-1.8 3.5-4.3 3.5H4V6zm9.7 4.7c0-1.4 1.2-2.3 2.9-2.3h3.2V7h-6.8v10.5h6.9v-1.9h-3.3c-1.7 0-2.9-.9-2.9-2.4v-2.5z"/></svg>
-              </span>
-              <span class="soc-meta"><strong>Behance</strong><small>Portfolio</small></span>
-            </a>
-            <a class="soc soc-ig" href="https://www.instagram.com/itsshanto.ig/" target="_blank" rel="noopener" title="Instagram">
-              <span class="soc-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm0 2a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H7zm5 2.8A4.2 4.2 0 1 1 7.8 12 4.2 4.2 0 0 1 12 7.8zm0 2A2.2 2.2 0 1 0 14.2 12 2.2 2.2 0 0 0 12 9.8zm5.3-3.1a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/></svg>
-              </span>
-              <span class="soc-meta"><strong>Instagram</strong><small>@itsshanto.ig</small></span>
-            </a>
-            <a class="soc soc-pin" href="https://www.pinterest.com/itsSteven986/" target="_blank" rel="noopener" title="Pinterest">
-              <span class="soc-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-3.3 17.4c-.1-.7-.2-1.8 0-2.6l1.2-5.1s-.3-.6-.3-1.5c0-1.4.8-2.5 1.8-2.5.9 0 1.3.6 1.3 1.4 0 .9-.5 2.2-.8 3.4-.2 1 .5 1.8 1.5 1.8 1.8 0 3.1-1.9 3.1-4.6 0-2.4-1.7-4.1-4.2-4.1-2.9 0-4.6 2.1-4.6 4.4 0 .9.3 1.8.8 2.3.1.1.1.2.1.3l-.3 1.1c0 .2-.2.2-.3.1-1.2-.6-2-2.3-2-3.7 0-3 2.2-5.8 6.3-5.8 3.3 0 5.9 2.4 5.9 5.5 0 3.3-2.1 5.9-4.9 5.9-1 0-1.9-.5-2.2-1.1l-.6 2.3c-.2.8-.8 1.8-1.2 2.4A9 9 0 1 0 12 3z"/></svg>
-              </span>
-              <span class="soc-meta"><strong>Pinterest</strong><small>Inspiration</small></span>
-            </a>
-          </div>
-        </div>
-
-        <div class="contact-form-card glass reveal">
-          <h3>Project brief</h3>
-          <form class="form-grid" id="contactForm">
-            <label>Name
-              <input type="text" name="name" placeholder="Your name" required />
-            </label>
-            <label>Email or WhatsApp
-              <input type="text" name="contact" placeholder="email or +880…" required />
-            </label>
-            <label>Project type
-              <select name="type" required>
-                <option value="">Select…</option>
-                <option>Poster design</option>
-                <option>Photo manipulation</option>
-                <option>Fashion editorial</option>
-                <option>YouTube thumbnail</option>
-                <option>Monthly brand support</option>
-                <option>Other</option>
-              </select>
-            </label>
-            <label>Message
-              <textarea name="message" placeholder="Tell me about your project…" required></textarea>
-            </label>
-            <button class="btn btn-primary" type="submit">Send via WhatsApp</button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Cinematic motion footer (ported from 21st.dev easemize/motion-footer) -->
-  <div class="cine-footer" id="cineFooter">
-    <footer class="cine-footer-fixed" aria-label="Site footer">
-      <div class="cf-aurora" aria-hidden="true"></div>
-      <div class="cf-grid" aria-hidden="true"></div>
-      <div class="cf-giant" id="cfGiant" aria-hidden="true">SPECTRA</div>
-
-      <!-- Diagonal marquee band -->
-      <div class="cf-marquee-band" aria-hidden="true">
-        <div class="cf-marquee-track">
-          <span>Spectra Studio</span><i></i><span>Dhaka · Bangladesh</span><i></i><span>Creative Executive</span><i></i><span>40+ Clients</span><i></i><span>3+ Years</span><i></i><span>AI-Powered Creative</span><i></i>
-          <span>Spectra Studio</span><i></i><span>Dhaka · Bangladesh</span><i></i><span>Creative Executive</span><i></i><span>40+ Clients</span><i></i><span>3+ Years</span><i></i><span>AI-Powered Creative</span><i></i>
-        </div>
-      </div>
-
-      <!-- Main content -->
-      <div class="cf-main">
-        <h2 class="cf-heading" id="cfHeading">Ready to begin?</h2>
-        <p class="cf-sub" id="cfSub">Let’s make something people remember.</p>
-        <div class="cf-links" id="cfLinks">
-          <div class="cf-row cf-row-primary">
-            <a class="footer-glass-pill cf-pill-lg magnetic" href="https://wa.me/8801406313103?text=Hi%20Sakib%2C%20I%27m%20ready%20to%20start%20a%20project%20with%20Spectra%20Studio." target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.4L2 22l4.7-1.2A11 11 0 1 0 20.5 3.5zM12 20.2a9.1 9.1 0 0 1-4.6-1.3l-.3-.2-2.8.7.7-2.7-.2-.3A9.1 9.1 0 1 1 12 20.2zm5.2-6.8c-.3-.1-1.7-.8-1.9-.9s-.4-.1-.6.2-.7.9-.9 1.1-.3.2-.6.1a7.4 7.4 0 0 1-2.2-1.4 8.2 8.2 0 0 1-1.5-1.9c-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5s0-.4 0-.5-.6-1.5-.8-2-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.4s-1 1-1 2.4 1 2.8 1.2 3 2 3.1 4.9 4.2c.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4s-.3-.2-.6-.3z"/></svg>
-              WhatsApp Me
-            </a>
-            <a class="footer-glass-pill cf-pill-lg magnetic" href="mailto:Shantomds422@gmail.com?subject=Design%20project%20inquiry%20%7C%20Spectra%20Studio">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>
-              Email Me
-            </a>
-          </div>
-          <div class="cf-row">
-            <a class="footer-glass-pill magnetic" href="#work">Work</a>
-            <a class="footer-glass-pill magnetic" href="#process">Process</a>
-            <a class="footer-glass-pill magnetic" href="https://www.behance.net/shantoahmed0" target="_blank" rel="noopener">Behance</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Bottom bar -->
-      <div class="cf-bottom">
-        <button class="footer-glass-pill cf-top magnetic" id="cfTop" type="button" aria-label="Back to top">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+        <button class="cg-arrow cg-prev" id="cgPrev" type="button" aria-label="Previous video">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
+        <button class="cg-arrow cg-next" id="cgNext" type="button" aria-label="Next video">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <p class="cg-caption micro" id="cgCaption" aria-live="polite"></p>
       </div>
-    </footer>
-  </div>
+    </section>
 
-  <a class="float-wa" href="https://wa.me/8801406313103?text=Hi%20Sakib%2C%20I%20found%20your%20portfolio%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="WhatsApp chat">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.4L2 22l4.7-1.2A11 11 0 1 0 20.5 3.5zM12 20.2a9.1 9.1 0 0 1-4.6-1.3l-.3-.2-2.8.7.7-2.7-.2-.3A9.1 9.1 0 1 1 12 20.2zm5.2-6.8c-.3-.1-1.7-.8-1.9-.9s-.4-.1-.6.2-.7.9-.9 1.1-.3.2-.6.1a7.4 7.4 0 0 1-2.2-1.4 8.2 8.2 0 0 1-1.5-1.9c-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5s0-.4 0-.5-.6-1.5-.8-2-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.4s-1 1-1 2.4 1 2.8 1.2 3 2 3.1 4.9 4.2c.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4s-.3-.2-.6-.3z"/></svg>
-  </a>
+    <!-- ============ VIBE CODING — Pinpost ============ -->
+    <section class="section vibe" id="vibe" aria-labelledby="vibeTitle">
+      <div class="section-head reveal">
+        <p class="kicker kicker-lg" id="vibeTitle">06 · Vibe Coding</p>
+        <h2 class="sr-only">Vibe coding</h2>
+      </div>
 
-  <!-- Lightbox modal -->
-  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-panel">
-      <button class="modal-close" id="modalClose" type="button" aria-label="Close">×</button>
-      <img id="modalImg" src="" alt="" />
-      <div class="modal-body">
-        <div class="cat" id="modalCat"></div>
-        <h3 id="modalTitle"></h3>
-        <p id="modalDesc"></p>
-        <a class="btn btn-primary" href="https://wa.me/8801406313103?text=Hi%20Sakib%2C%20I%20saw%20your%20work%20and%20want%20something%20similar." target="_blank" rel="noopener">Discuss a similar project</a>
+      <div class="proj-grid reveal">
+        <a class="proj-card" href="projects/pinpost.html">
+          <div class="proj-media"><img src="assets/videos/pinpost-demo-poster.jpg" alt="Pinpost — OpenAI to Pinterest automation demo" loading="lazy" decoding="async" width="1280" height="720"></div>
+          <div class="proj-meta">
+            <p class="p-kicker">Vibe Coding · AI automation</p>
+            <p class="p-name">Pinpost</p>
+          </div>
+        </a>
+        <a class="proj-card" href="projects/transferit.html">
+          <div class="proj-media"><img src="assets/transferit/shot-pc.webp" alt="TransferIT — free phone to PC transfer app" loading="lazy" decoding="async" width="1440" height="900"></div>
+          <div class="proj-meta">
+            <p class="p-kicker">Vibe Coding · Desktop app</p>
+            <p class="p-name">TransferIT</p>
+          </div>
+        </a>
+        <a class="proj-card" href="projects/design-file-previewer.html">
+          <div class="proj-media"><img src="assets/previewer/shot-app.webp?v=2" alt="Design File Previewer — offline PSD, AI, EPS and PDF previews for the design office" loading="lazy" decoding="async" width="1440" height="960"></div>
+          <div class="proj-meta">
+            <p class="p-kicker">Vibe Coding · Windows tool</p>
+            <p class="p-name">Design <em>File Previewer</em></p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ QUOTE ============ -->
+    <section class="section quote" aria-label="Studio note">
+      <figure class="quote-wrap reveal">
+        <blockquote>
+          <p class="q-mark" aria-hidden="true">“</p>
+          <p>Every poster starts as one question: what should a stranger feel in the first half-second? Everything after that is craft.</p>
+        </blockquote>
+        <figcaption class="micro">Studio note — Spectra Studio, Dhaka</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact" aria-labelledby="contactTitle">
+      <div class="contact-inner reveal">
+        <h2 class="display" id="contactTitle">Have something<br><span class="display-soft">worth looking at?</span></h2>
+        <p class="contact-sub">One WhatsApp message is enough to start. Usually replying within a day.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://wa.me/8801406313103?text=Hi%20Sakib%2C%20I%20found%20your%20portfolio%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.8L3.5 21l1.3-3.9A9 9 0 1 1 21 12z"/></svg>
+            WhatsApp — +880 1406 313103
+          </a>
+          <a class="btn btn-secondary" href="mailto:Shantomds422@gmail.com?subject=Design%20project%20inquiry">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/></svg>
+            Shantomds422@gmail.com
+          </a>
+        </div>
+        <div class="socials">
+          <a href="https://www.behance.net/shantoahmed0" target="_blank" rel="noopener">Behance</a>
+          <a href="https://www.instagram.com/itsshanto.ig/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/itssteve.meta2" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.pinterest.com/itsSteven986/" target="_blank" rel="noopener">Pinterest</a>
+          <a href="https://www.facebook.com/SpectrastudioX" target="_blank" rel="noopener">Spectra Studio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <a class="ft-mark" href="#top" aria-label="Back to top">steve.<sup>26</sup></a>
+      <div class="ft-cols">
+        <div class="ft-col">
+          <p class="micro">Contact</p>
+          <a href="https://wa.me/8801406313103?text=Hi%20Sakib%2C%20I%27d%20like%20to%20discuss%20a%20design%20project." target="_blank" rel="noopener">WhatsApp</a>
+          <a href="mailto:Shantomds422@gmail.com?subject=Design%20project%20inquiry">Email</a>
+        </div>
+        <div class="ft-col">
+          <p class="micro">Social</p>
+          <a href="https://www.behance.net/shantoahmed0" target="_blank" rel="noopener">Behance</a>
+          <a href="https://www.instagram.com/itsshanto.ig/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/itssteve.meta2" target="_blank" rel="noopener">Facebook</a>
+        </div>
+        <div class="ft-col">
+          <p class="micro">Studio</p>
+          <span>Uttarkhan, Dhaka</span>
+          <span>Bangladesh</span>
+          <span>Est. 2023</span>
+        </div>
+      </div>
+      <div class="ft-base">
+        <span class="micro">© 2026 Steve / Spectra Studio</span>
+        <a class="micro" href="#top">Back to top ↑</a>
       </div>
     </div>
-  </div>
+  </footer>
 
-  <script src="js/orb.js"></script>
-  <script src="js/cosmos.js"></script>
-  <script src="js/velaris.js"></script>
-  <script src="js/main.js"></script>
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lb-backdrop" id="lbBackdrop"></div>
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lbTitle">
+    <button class="lb-close" id="lbClose" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="lb-grid">
+      <img id="lbImg" alt="" />
+      <div class="lb-body">
+        <p class="micro" id="lbCat"></p>
+        <h3 id="lbTitle"></h3>
+        <p class="lb-desc" id="lbDesc"></p>
+        <a class="btn btn-primary lb-cta" id="lbCta" href="https://wa.me/8801406313103?text=Hi%20Sakib%2C%20I%20saw%20your%20work%20and%20want%20something%20similar." target="_blank" rel="noopener">
+          Discuss a similar project
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/selected-gallery.js?v=16"></script>
+  <script src="js/main.js?v=34" defer></script>
 </body>
 </html>
