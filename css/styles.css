@@ -58,6 +58,7 @@
 
   --ease:cubic-bezier(.22,.61,.25,1);
   --ease-out:cubic-bezier(.16,1,.3,1);   /* soft "expo" settle for entrances */
+  --spring:cubic-bezier(.34,1.45,.64,1);  /* small overshoot, then settle */
 }
 
 /* ---------------- Base ---------------- */
@@ -162,6 +163,11 @@ body::after{
 body > *{position:relative;z-index:1}
 
 img{display:block;max-width:100%;height:auto}
+/* media protection — no drag-out, no selection, no iOS long-press "Save Image" */
+img,video,canvas{
+  -webkit-user-drag:none;user-select:none;-webkit-user-select:none;
+  -webkit-touch-callout:none;
+}
 a{color:inherit}
 button{font-family:inherit;cursor:pointer}
 h1,h2,h3,h4,h5{line-height:1.2;letter-spacing:-.02em;font-weight:600}
@@ -397,15 +403,20 @@ h1,h2,h3,h4,h5{line-height:1.2;letter-spacing:-.02em;font-weight:600}
   display:flex;gap:clamp(20px,3vw,44px);
   list-style:none;margin-top:30px;flex-wrap:wrap;justify-content:center;
 }
-.hero-stats li{display:flex;flex-direction:column;gap:2px}
+/* every stat = a 32px top row (number or status dot) + a label row,
+   so all numbers, the dot and all labels line up across the row */
+.hero-stats li{display:flex;flex-direction:column;align-items:center;gap:4px}
+.hero-stats strong,.hero-stats .avail-mark{
+  height:32px;display:flex;align-items:center;justify-content:center;
+}
 .hero-stats strong{
   font-family:var(--display);font-weight:700;
-  font-size:26px;letter-spacing:-.02em;
+  font-size:26px;line-height:1;letter-spacing:-.02em;
 }
-.hero-stats span{font-size:12px;color:var(--mute)}
+.hero-stats span{font-size:12px;line-height:1.4;color:var(--mute)}
 .avail-dot{
   width:9px;height:9px;border-radius:50%;
-  background:#7BC96A;margin-bottom:5px;
+  background:#7BC96A;
   box-shadow:0 0 0 4px rgba(123,201,106,.18);
   animation:pulse 2.4s ease-in-out infinite;
 }
@@ -545,6 +556,8 @@ h1,h2,h3,h4,h5{line-height:1.2;letter-spacing:-.02em;font-weight:600}
 
 
 /* motion — 3D circular video gallery (drag / arrows / click-to-front) */
+/* the 3D ring's side cards reach past the screen edge — clip them there so phones don't widen the page */
+.motion{overflow-x:clip}
 .cgallery{position:relative;max-width:1160px;margin:0 auto;--cg-w:240px;--cg-h:428px}
 .cg-stage{
   position:relative;height:clamp(420px,50vw,600px);
@@ -630,10 +643,10 @@ h1,h2,h3,h4,h5{line-height:1.2;letter-spacing:-.02em;font-weight:600}
 .selected-gallery{
   height:clamp(420px,58vw,600px);width:100%;
   overflow:hidden;cursor:grab;position:relative;
-  font-weight:700;font-size:28px;
   touch-action:pan-y;user-select:none;-webkit-user-select:none;
 }
 .selected-gallery:active{cursor:grabbing}
+.selected-gallery:focus-visible{outline:2px solid var(--chip-lav);outline-offset:6px;border-radius:14px}
 .selected-gallery canvas{display:block;opacity:0;transition:opacity .8s var(--ease-out)}
 .selected-gallery.is-ready canvas{opacity:1}
 .selected-gallery.is-failed{display:none}
@@ -736,33 +749,67 @@ h1,h2,h3,h4,h5{line-height:1.2;letter-spacing:-.02em;font-weight:600}
   width:min(262px,100%);
   border-radius:20px;
   padding:26px 22px 22px;
-  transition:transform .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease);
+  transform-origin:50% 0;            /* swings from its pin */
+  transition:
+    opacity .6s var(--ease),
+    transform .55s var(--spring),
+    box-shadow .35s var(--ease), background .35s var(--ease);
 }
 .jcard::after{
   content:"";position:absolute;top:0;left:14%;right:14%;height:1px;
   background:linear-gradient(90deg, transparent, rgba(255,255,255,.95), transparent);
   pointer-events:none;
 }
-/* Scatter positions: selector weight 0,3,0 so they outrank .reveal.in (0,2,0).
-   Placed outside the reveal rules so rotation survives the entrance animation. */
+/* Scatter positions (weight 0,3,0) */
 .j-cards .jcard.jc-1{grid-column:1 / span 4;grid-row:1;transform:rotate(-2.5deg) translateY(56px)}
 .j-cards .jcard.jc-2{grid-column:5 / span 4;grid-row:1;transform:rotate(2deg) translateY(4px);justify-self:center}
 .j-cards .jcard.jc-3{grid-column:8 / span 4;grid-row:1;transform:rotate(-1.5deg) translateY(126px);justify-self:end}
-/* pre-reveal offset — weight 0,4,0 */
-.j-cards .jcard.jc-1:not(.in){transform:rotate(-2.5deg) translateY(74px)}
-.j-cards .jcard.jc-2:not(.in){transform:rotate(2deg) translateY(22px)}
-.j-cards .jcard.jc-3:not(.in){transform:rotate(-1.5deg) translateY(144px)}
 .j-cards .jcard:hover{
-  transform:rotate(0) translateY(0);
+  transform:rotate(0) translateY(-4px);
   background:var(--glass-strong);
   box-shadow:var(--sh-glass-lg);
+  animation-play-state:paused;
 }
 .pin{
   position:absolute;top:-9px;left:50%;translate:-50% 0;
   width:16px;height:16px;border-radius:50%;
   background:radial-gradient(circle at 32% 28%, #ff4d4d, #cc0000 58%);
   box-shadow:0 3px 6px rgba(20,20,18,.35), inset 0 1px 1px rgba(255,255,255,.35);
+  transition:scale .45s var(--spring), opacity .2s var(--ease);
 }
+.jcard:hover .pin{scale:.88}
+
+/* ---- Education panel motion ----
+   1. the dashed path draws itself left → right
+   2. cards drop in one by one along the path and settle with a small bounce
+   3. each pin pops in once its card has landed
+   4. idle: cards sway gently from their pins, dashes drift along the path
+   Triggered by main.js adding .is-in to .journey (then .is-done when it has settled). */
+.j-path path{clip-path:inset(0 100% 0 0);transition:clip-path 1.8s cubic-bezier(.65,0,.35,1) .1s}
+.journey.is-in .j-path path{clip-path:inset(0 0 0 0)}
+.journey.is-done .j-path path{animation:jDash 2.6s linear infinite}
+@keyframes jDash{to{stroke-dashoffset:-26}}
+
+.journey:not(.is-in) .jcard{opacity:0}
+.journey:not(.is-in) .jcard.jc-1{transform:rotate(-9deg) translateY(-10px) scale(.94)}
+.journey:not(.is-in) .jcard.jc-2{transform:rotate(8deg) translateY(-50px) scale(.94)}
+.journey:not(.is-in) .jcard.jc-3{transform:rotate(-8deg) translateY(66px) scale(.94)}
+.journey:not(.is-in) .pin{scale:0;opacity:0}
+.journey.is-in .jcard{transition-duration:.7s,1.1s,.35s,.35s}
+/* stagger only during the entrance, so hover stays instant afterwards */
+.journey.is-in:not(.is-done) .jc-1{transition-delay:.15s}
+.journey.is-in:not(.is-done) .jc-2{transition-delay:.65s}
+.journey.is-in:not(.is-done) .jc-3{transition-delay:1.15s}
+.journey.is-in:not(.is-done) .jc-1 .pin{transition-delay:.7s}
+.journey.is-in:not(.is-done) .jc-2 .pin{transition-delay:1.2s}
+.journey.is-in:not(.is-done) .jc-3 .pin{transition-delay:1.7s}
+
+.journey.is-done .jcard{animation:jSway 6s ease-in-out infinite alternate}
+.journey.is-done .jc-2{animation-duration:7s;animation-delay:-2.5s}
+.journey.is-done .jc-3{animation-duration:6.5s;animation-delay:-4.5s}
+@keyframes jSway{from{rotate:-.8deg}to{rotate:.8deg}}
+@keyframes jSwaySm{from{rotate:-.35deg}to{rotate:.35deg}}
+
 .jcard .ic{
   width:30px;height:30px;border-radius:9px;
   background:rgba(255,255,255,.55);
@@ -915,11 +962,6 @@ h1,h2,h3,h4,h5{line-height:1.2;letter-spacing:-.02em;font-weight:600}
 /* reveal on scroll */
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease-out), transform .9s var(--ease-out)}
 .reveal.in{opacity:1;transform:translateY(0)}
-/* rotated cards must keep their rotation once revealed */
-.jcard.reveal{transition:opacity .8s var(--ease-out), transform .9s var(--ease-out), box-shadow .35s var(--ease), background .35s var(--ease)}
-.jc-1.reveal:not(.in){transform:rotate(-2.5deg) translateY(74px)}
-.jc-2.reveal:not(.in){transform:rotate(2deg) translateY(22px)}
-.jc-3.reveal:not(.in){transform:rotate(-1.5deg) translateY(144px)}
 
 /* ---------------- Responsive ---------------- */
 @media (max-width:1000px){
@@ -940,7 +982,10 @@ h1,h2,h3,h4,h5{line-height:1.2;letter-spacing:-.02em;font-weight:600}
   }
   /* must outrank the desktop scatter rules (0,3,0 / 0,4,0) */
   .j-cards .jcard.jc-1,.j-cards .jcard.jc-2,.j-cards .jcard.jc-3{transform:none}
-  .j-cards .jcard.jc-1:not(.in),.j-cards .jcard.jc-2:not(.in),.j-cards .jcard.jc-3:not(.in){transform:translateY(18px)}
+  .journey:not(.is-in) .jcard.jc-1,.journey:not(.is-in) .jcard.jc-2,
+  .journey:not(.is-in) .jcard.jc-3{transform:translateY(-24px) scale(.97)}
+  .j-cards .jcard:hover{transform:translateY(-3px)}
+  .journey.is-done .jcard{animation-name:jSwaySm}
   .pin{left:24px;translate:0 0}
   .jcard{padding:24px 22px 22px 22px}
 }
@@ -988,6 +1033,8 @@ h1,h2,h3,h4,h5{line-height:1.2;letter-spacing:-.02em;font-weight:600}
   .glass-card,.marquee-track,.avail-dot,.hero-figure img,.intro > *,.hero-stage.intro-stage{animation:none}
   .reveal{opacity:1;transform:none;transition:none}
   .jc-1,.jc-2,.jc-3{transform:none}
+  .journey .jcard,.journey .pin{opacity:1!important;scale:1!important;animation:none!important}
+  .journey .j-path path{clip-path:none}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
 
@@ -1242,3 +1289,94 @@ body.subpage{background:var(--bg)}
 /* breathing room between the Work carousel and the campaigns strip */
 .proj-row-label{margin-top:96px}
 
+
+/* ================================================================
+   Text & element motion (driven by main.js — section 1c)
+   ================================================================ */
+/* headings: hidden until main.js has split them into words (no flash);
+   a delayed fallback reveals them if the script never runs */
+@media (prefers-reduced-motion:no-preference){
+  .js :is(.hero-title,.section-head h2:not(.sr-only),.kicker-lg,.contact-inner .display,
+          .quote-wrap blockquote p:not(.q-mark),.ft-mark,.camp-title):not(.split){
+    opacity:0;animation:splitFallback 0s 2.5s forwards;
+  }
+}
+@keyframes splitFallback{to{opacity:1}}
+
+/* each word rises out of its own mask, one after another */
+.split .w{
+  display:inline-block;overflow:hidden;vertical-align:top;
+  padding:0 .08em .12em;margin:0 -.08em -.12em;   /* room for italics + descenders */
+}
+.split .w > span{
+  display:inline-block;
+  transform:translateY(110%) rotate(4deg);transform-origin:0 100%;
+  transition:transform 1s var(--ease-out);
+  transition-delay:calc(var(--i, 0) * 60ms);
+}
+.split.in .w > span{transform:none}
+.hero .split .w > span{transition-delay:calc(var(--i, 0) * 70ms + 80ms)}
+.intro > .split{animation:none}            /* hero title uses the word rise instead */
+.quote-wrap .split .w > span{transition-duration:1.2s;transition-delay:calc(var(--i, 0) * 35ms)}
+
+/* section label: the little rule draws itself in */
+.kicker::before{transform-origin:left;transition:transform .9s var(--ease-out) .15s}
+.reveal:not(.in) .kicker::before{transform:scaleX(0)}
+
+/* groups enter one item after another; animation (not transition) so hover
+   effects on the items stay instant afterwards */
+:where(.stagger:not(.in)) > *{opacity:0}
+:where(.stagger.in) > *{
+  animation:staggerIn .85s var(--ease-out) backwards;
+  animation-delay:calc(var(--i, 0) * 80ms + 60ms);
+}
+@keyframes staggerIn{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+
+/* hero numbers keep a steady width while counting */
+.hero-stats strong{font-variant-numeric:tabular-nums}
+
+/* project cards: tilt toward the cursor + soft moving glare */
+.proj-card{
+  position:relative;
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px));
+  transition:transform .45s var(--ease-out),box-shadow .35s var(--ease);
+}
+.proj-card:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px)}
+.proj-card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.28),transparent 45%);
+  opacity:0;transition:opacity .35s var(--ease);
+}
+.proj-card:hover::after{opacity:1}
+
+/* buttons: magnetic lean is set inline (translate); keep it smooth */
+.btn,.cta-pill{transition-property:transform,box-shadow,background,border-color,translate;transition-duration:.2s,.2s,.2s,.2s,.35s}
+
+/* service + hero card icons: a small playful turn on hover */
+.chip{transition:transform .5s var(--spring)}
+.gcard:hover .chip,.glass-card:hover .chip{transform:rotate(-10deg) scale(1.1)}
+.gcard:hover h4{color:var(--ink)}
+
+/* marquee pauses while you read it */
+.marquee:hover .marquee-track{animation-play-state:paused}
+
+/* nav links: underline slides in on hover */
+.nav a{position:relative}
+.nav a::after{
+  content:"";position:absolute;left:16px;right:16px;bottom:4px;height:1.5px;border-radius:2px;
+  background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease-out);
+}
+.nav a:hover:not(.is-active)::after{transform:scaleX(1);transform-origin:left}
+
+/* scroll progress line */
+.scroll-progress{
+  position:fixed;top:0;left:0;right:0;height:2px;z-index:200;pointer-events:none;
+  background:linear-gradient(90deg,var(--chip-purple),var(--chip-blue),var(--chip-green));
+  transform:scaleX(0);transform-origin:left;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .split .w > span{transform:none!important}
+  :where(.stagger) > *{opacity:1!important;animation:none!important}
+  .proj-card,.proj-card:hover{transform:none}
+}

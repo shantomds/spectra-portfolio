@@ -1,12 +1,13 @@
 /* Selected Work — curved WebGL gallery (adapted from 21st.dev "Circular Gallery 2"
    by Ravi Katiyar, MIT-style free use; rebuilt as a vanilla ES module for this site).
    Drag to explore · click (tap) a poster to open its lightbox.
+   Posters carry no captions — the title shows in the lightbox.
 
    Performance notes
    - Imports only the OGL modules it needs (not the whole library index).
    - Starts only when the section is near the viewport; pauses when off screen
      or when the tab is hidden.
-   - Each image / title texture is created once and shared by the duplicated
+   - Each image texture is created once and shared by the duplicated
      loop copies; posters fade in when their image has loaded (no black flash). */
 import { Camera } from "../assets/vendor/ogl/src/core/Camera.js";
 import { Mesh } from "../assets/vendor/ogl/src/core/Mesh.js";
@@ -112,50 +113,8 @@ function createImageTextures(gl) {
   };
 }
 
-function createTextTextures(gl, font, color) {
-  const cache = new Map();
-  return (text) => {
-    if (cache.has(text)) return cache.get(text);
-    const canvas = document.createElement("canvas");
-    const ctx = canvas.getContext("2d");
-    ctx.font = font;
-    const w = Math.ceil(ctx.measureText(text).width);
-    const h = Math.ceil(parseInt(font.match(/(\d+)px/)?.[1] || "28", 10) * 1.2);
-    canvas.width = w + 20;
-    canvas.height = h + 20;
-    ctx.font = font;
-    ctx.fillStyle = color;
-    ctx.textBaseline = "middle";
-    ctx.textAlign = "center";
-    ctx.fillText(text, canvas.width / 2, canvas.height / 2);
-    const texture = new Texture(gl, { generateMipmaps: false });
-    texture.image = canvas;
-    const entry = { texture, aspect: canvas.width / canvas.height };
-    cache.set(text, entry);
-    return entry;
-  };
-}
 
 /* ---------- shaders ---------- */
-const TITLE_VERT = `
-  attribute vec3 position;
-  attribute vec2 uv;
-  uniform mat4 modelViewMatrix;
-  uniform mat4 projectionMatrix;
-  varying vec2 vUv;
-  void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
-`;
-const TITLE_FRAG = `
-  precision highp float;
-  uniform sampler2D tMap;
-  uniform float uAlpha;
-  varying vec2 vUv;
-  void main() {
-    vec4 color = texture2D(tMap, vUv);
-    if (color.a < 0.1) discard;
-    gl_FragColor = vec4(color.rgb, color.a * uAlpha);
-  }
-`;
 const MEDIA_VERT = `
   precision highp float;
   attribute vec3 position;
@@ -199,9 +158,9 @@ const MEDIA_FRAG = `
   }
 `;
 
-/* ---------- one poster (curved plane + title) ---------- */
+/* ---------- one poster (curved plane) ---------- */
 class Media {
-  constructor({ gl, geometry, scene, imageEntry, titleEntry, index, length, bend, borderRadius }) {
+  constructor({ gl, geometry, scene, imageEntry, index, length, bend, borderRadius }) {
     this.index = index;
     this.length = length;
     this.bend = bend;
@@ -233,16 +192,6 @@ class Media {
     }
     this.plane = new Mesh(gl, { geometry, program: this.program });
     this.plane.setParent(scene);
-
-    this.titleProgram = new Program(gl, {
-      transparent: true,
-      vertex: TITLE_VERT,
-      fragment: TITLE_FRAG,
-      uniforms: { tMap: { value: titleEntry.texture }, uAlpha: { value: 0 } },
-    });
-    this.titleAspect = titleEntry.aspect;
-    this.title = new Mesh(gl, { geometry: new Plane(gl), program: this.titleProgram });
-    this.title.setParent(this.plane);
   }
 
   update(scroll, direction, viewport, dt) {
@@ -270,7 +219,7 @@ class Media {
     // smooth fade-in once the image is ready
     if (this.alpha < this.targetAlpha) {
       this.alpha = Math.min(1, this.alpha + dt * 2.5);
-      u.uAlpha.value = this.titleProgram.uniforms.uAlpha.value = this.alpha;
+      u.uAlpha.value = this.alpha;
     }
 
     // infinite loop: move planes that leave one side to the other
@@ -285,10 +234,6 @@ class Media {
     p.scale.y = (viewport.height * (900 * s * zoom)) / screen.height;
     p.scale.x = (viewport.width * (700 * s * zoom)) / screen.width;
     this.program.uniforms.uPlaneSizes.value = [p.scale.x, p.scale.y];
-
-    const th = 0.15; // title height relative to the poster
-    this.title.scale.set((th * p.scale.y * this.titleAspect) / p.scale.x, th, 1);
-    this.title.position.y = -0.5 - th * 0.5 - 0.05 / p.scale.y;
 
     const padding = 2;
     this.width = p.scale.x + padding;
@@ -320,11 +265,10 @@ class Gallery {
     this.geometry = new Plane(this.gl, { heightSegments: 50, widthSegments: 100 });
 
     const imageTex = createImageTextures(this.gl);
-    const textTex = createTextTextures(this.gl, opts.font, opts.textColor);
     const doubled = [...WORKS, ...WORKS]; // duplicate for the seamless loop
     this.medias = doubled.map((w, index) => new Media({
       gl: this.gl, geometry: this.geometry, scene: this.scene,
-      imageEntry: imageTex(w.image), titleEntry: textTex(w.title),
+      imageEntry: imageTex(w.image),
       index, length: doubled.length, bend: opts.bend, borderRadius: opts.borderRadius,
     }));
 
@@ -378,6 +322,22 @@ class Gallery {
     };
     window.addEventListener("pointerup", up);
     window.addEventListener("pointercancel", up);
+
+    // keyboard: ←/→ move one poster, Enter/Space opens the centre poster
+    c.tabIndex = 0;
+    c.addEventListener("keydown", (e) => {
+      const w = this.medias[0].width;
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        this.scroll.target += e.key === "ArrowRight" ? w : -w;
+        this.snap();
+        this.start();
+      } else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        const r = this.gl.canvas.getBoundingClientRect();
+        this.openAt(r.left + r.width / 2);
+      }
+    });
 
     let rq = 0;
     new ResizeObserver(() => {
@@ -442,14 +402,17 @@ class Gallery {
 const container = document.getElementById("workGalleryCanvas");
 if (container) {
   const boot = async () => {
-    // wait for web fonts so poster titles are drawn in Inter Tight, not a fallback
+    // text list of the works for screen readers and search engines (visually hidden)
+    const list = document.createElement("ul");
+    list.className = "sr-only";
+    WORKS.forEach((w) => {
+      const li = document.createElement("li");
+      li.textContent = `${w.title} — ${w.client}. ${w.desc}`;
+      list.appendChild(li);
+    });
+    container.after(list);
     try {
-      await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
-    } catch (_) { /* fonts API unavailable */ }
-    const cs = getComputedStyle(container);
-    const font = `${cs.fontWeight || "700"} ${cs.fontSize || "28px"} ${cs.fontFamily}`;
-    try {
-      new Gallery(container, { ...CONFIG, font, textColor: cs.color || "#141412" });
+      new Gallery(container, { ...CONFIG });
       container.classList.add("is-ready");
     } catch (err) {
       container.classList.add("is-failed"); // no WebGL — CSS hides the empty stage

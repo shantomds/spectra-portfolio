@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>document.documentElement.classList.add('js')</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>STEVE — Md Sakib Hossen · Creative Designer &amp; Art Director, Dhaka</title>
@@ -10,11 +11,20 @@
   <meta property="og:description" content="Posters, photo manipulation, fashion editorial, AI workflows and branding. 40+ clients." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/steve-portrait.webp" />
+  <meta property="og:site_name" content="Spectra Studio — STEVE" />
+  <meta property="og:locale" content="en_US" />
+  <!-- TODO when the site is live: make og:image a full URL (https://your-domain/assets/steve-portrait.webp)
+       and add <link rel="canonical"> + a sitemap.xml line in robots.txt -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="STEVE — Creative Designer, Dhaka" />
+  <meta name="twitter:description" content="Posters, photo manipulation, fashion editorial, AI workflows and branding. 40+ clients." />
+  <meta name="twitter:image" content="assets/steve-portrait.webp" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Md Sakib Hossen", "alternateName": ["Steve", "Shanto"], "jobTitle": "Creative Designer & Art Director", "worksFor": {"@type": "Organization", "name": "XIC — X Index Companies"}, "address": {"@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD"}, "knowsAbout": ["Poster design", "Photo manipulation", "Fashion editorial", "Brand identity", "AI creative workflows"], "sameAs": ["https://www.behance.net/shantoahmed0", "https://www.instagram.com/itsshanto.ig/", "https://www.facebook.com/itssteve.meta2", "https://www.pinterest.com/itsSteven986/"]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter+Tight:wght@400;500;600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="assets/steve-illustrated.webp" type="image/webp" fetchpriority="high" />
-  <link rel="stylesheet" href="css/styles.css?v=26" />
+  <link rel="stylesheet" href="css/styles.css?v=30" />
   <link rel="icon" href="assets/brand/favicon-64.png" type="image/png" />
   <link rel="apple-touch-icon" href="assets/brand/logo.png" />
 </head>
@@ -75,7 +85,7 @@
           <li><strong>3+</strong><span>Years</span></li>
           <li><strong>40+</strong><span>Clients</span></li>
           <li><strong>30</strong><span>Featured works</span></li>
-          <li><span class="avail-dot" aria-hidden="true"></span><span>Open for projects</span></li>
+          <li><span class="avail-mark" aria-hidden="true"><span class="avail-dot"></span></span><span>Open for projects</span></li>
         </ul>
       </div>
 
@@ -145,24 +155,24 @@
         <p class="kicker kicker-lg" id="eduTitle">02 · Education</p>
         <h2 class="sr-only">Education</h2>
       </div>
-      <div class="journey">
+      <div class="journey" id="journey">
         <svg class="j-path" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">
           <path d="M180 300 C 240 200, 330 172, 420 200 S 600 330, 690 300 S 830 220, 860 300" />
         </svg>
         <div class="j-cards">
-          <div class="jcard jc-1 reveal">
+          <div class="jcard jc-1">
             <div class="pin" aria-hidden="true"></div>
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></div>
             <h5>HSC — Science</h5>
             <p>Uttarkhan Union Technical School · 2023 · GPA 3.83</p>
           </div>
-          <div class="jcard jc-2 reveal">
+          <div class="jcard jc-2">
             <div class="pin" aria-hidden="true"></div>
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></div>
             <h5>Psychology — Honours</h5>
             <p>Mohammadpur Kendriya College · ongoing</p>
           </div>
-          <div class="jcard jc-3 reveal">
+          <div class="jcard jc-3">
             <div class="pin" aria-hidden="true"></div>
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></div>
             <h5>Mastering Photoshop</h5>
@@ -221,15 +231,15 @@
         <p class="kicker">04 · Selected work</p>
         <h2 id="workTitle" class="work-title-display">Carousel<br><em>Cinematic Poster</em></h2>
       </div>
-      <div class="selected-gallery" id="workGalleryCanvas" role="region" aria-label="Selected works — drag to explore, click a poster to open it"></div>
+      <div class="selected-gallery" id="workGalleryCanvas" role="region" aria-label="Selected works — drag or use the arrow keys to explore, click or press Enter to open a poster"></div>
 
       <p class="proj-row-label micro">Campaigns — click a project to view the full work</p>
       <div class="proj-grid reveal">
         <a class="proj-card" href="projects/salt-n-paper.html">
-          <div class="proj-media"><img src="assets/campaign/salt-kv.webp" alt="Salt N Pepper — Homo Stair campaign for X Ceramics Group" loading="lazy" decoding="async" width="1800" height="1013"></div>
+          <div class="proj-media"><img src="assets/campaign/salt-kv.webp" alt="Salt N Paper — Homo Stair campaign for X Ceramics Group" loading="lazy" decoding="async" width="1800" height="1013"></div>
           <div class="proj-meta">
             <p class="p-kicker">Campaign · X Ceramics Group</p>
-            <p class="p-name">Salt N Pepper <em>Homo Stair</em></p>
+            <p class="p-name">Salt N Paper <em>Homo Stair</em></p>
           </div>
         </a>
         <a class="proj-card" href="projects/cheer-for-your-champion.html">
@@ -382,7 +392,7 @@
     </div>
   </dialog>
 
-  <script type="module" src="js/selected-gallery.js?v=16"></script>
-  <script src="js/main.js?v=34" defer></script>
+  <script type="module" src="js/selected-gallery.js?v=20"></script>
+  <script src="js/main.js?v=37" defer></script>
 </body>
 </html>

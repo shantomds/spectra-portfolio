@@ -2,6 +2,7 @@
    Vanilla JS, no dependencies. Every block checks for its own elements,
    so the same file runs safely on every page.
 
+   0. Media protection
    1. Reveal on scroll        5. Motion — 3D video ring
    2. Header + scrollspy      6. Campaign sliders
    3. Mobile nav              7. Visit counter
@@ -21,6 +22,30 @@
       requestAnimationFrame(() => { queued = false; fn(...args); });
     };
   };
+
+  /* ---------- 0. Media protection ----------
+     Makes casual saving harder: no right-click "Save image/video as…", no
+     dragging media to the desktop, no download / picture-in-picture buttons
+     on videos, no Ctrl/Cmd+S page save. NOTE: anything a browser can show can
+     still be captured (screenshots, screen recording, dev tools) — this is a
+     deterrent, not DRM. Watermark work you must not lose. */
+  const MEDIA = "img, video, canvas, picture, .sf-photo, .proj-media, .camp-media, .vc-frame";
+  const protectVideo = (v) => {
+    v.setAttribute("controlsList", "nodownload noplaybackrate noremoteplayback");
+    v.disablePictureInPicture = true;
+    v.disableRemotePlayback = true;
+  };
+  document.addEventListener("contextmenu", (e) => {
+    if (e.target.closest && e.target.closest(MEDIA)) e.preventDefault();
+  });
+  document.addEventListener("dragstart", (e) => {
+    if (e.target.closest && e.target.closest(MEDIA)) e.preventDefault();
+  });
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && (e.key === "s" || e.key === "S")) e.preventDefault();
+  });
+  document.querySelectorAll("video").forEach(protectVideo);
+  document.querySelectorAll("img").forEach((img) => { img.draggable = false; });
 
   /* ---------- 1. Reveal on scroll ---------- */
   const revealEls = document.querySelectorAll(".reveal");
@@ -54,6 +79,155 @@
       if (document.visibilityState === "visible") all();
       else document.addEventListener("visibilitychange", all, { once: true });
     }, 2500);
+  }
+
+  /* ---------- 1b. Education panel — path draw, pin drop, idle sway (CSS does the motion) ---------- */
+  const journey = document.getElementById("journey");
+  if (journey) {
+    const play = () => {
+      journey.classList.add("is-in");
+      // once the last card has landed, drop the stagger delays and start the idle motion
+      setTimeout(() => journey.classList.add("is-done"), reducedMotion ? 0 : 2400);
+    };
+    if (reducedMotion || !hasIO) play();
+    else {
+      const jio = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        jio.disconnect();
+        play();
+      }, { threshold: 0.3 });
+      jio.observe(journey);
+    }
+  }
+
+  /* ---------- 1c. Text & element motion ----------
+     - headings rise in word by word (masked), on load for the hero, on scroll elsewhere
+     - groups of cards / chips / links enter one after another
+     - hero numbers count up
+     - project cards tilt toward the cursor with a soft glare; main buttons lean toward it
+     - thin scroll-progress line under the header                                     */
+  const SPLIT_SEL = ".hero-title, .section-head h2:not(.sr-only), .kicker-lg, .contact-inner .display, " +
+    ".quote-wrap blockquote p:not(.q-mark), .ft-mark, .camp-title";
+  const STAGGER_SEL = ".glass-grid, .proj-grid, .tiles, .about-lists ul, .socials, .ft-cols, .vibe-chips, .vibe-links";
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  const splitWords = (el) => {
+    let i = 0;
+    const walk = (node) => {
+      [...node.childNodes].forEach((n) => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            const mask = document.createElement("span");
+            mask.className = "w";
+            const word = document.createElement("span");
+            word.textContent = part;
+            word.style.setProperty("--i", i++);
+            mask.appendChild(word);
+            frag.appendChild(mask);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && n.tagName !== "BR" && n.tagName !== "SUP") {
+          walk(n);
+        }
+      });
+    };
+    walk(el);
+    el.classList.add("split");
+  };
+
+  // one observer that adds .in once to anything registered with it
+  const onceIn = hasIO ? new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      onceIn.unobserve(e.target);
+      e.target.classList.add("in");
+      e.target.dispatchEvent(new CustomEvent("entered"));
+    });
+  }, { threshold: 0.25, rootMargin: "0px 0px -5% 0px" }) : null;
+  const watch = (el) => (onceIn ? onceIn.observe(el) : el.classList.add("in"));
+
+  if (!reducedMotion) {
+    document.querySelectorAll(SPLIT_SEL).forEach((el) => {
+      splitWords(el);
+      if (el.closest(".hero")) requestAnimationFrame(() => setTimeout(() => el.classList.add("in"), 120));
+      else watch(el);
+    });
+
+    document.querySelectorAll(STAGGER_SEL).forEach((group) => {
+      const kids = [...group.children];
+      kids.forEach((k, i) => k.style.setProperty("--i", i));
+      group.classList.add("stagger");
+      group.classList.remove("reveal"); // the stagger replaces the plain fade
+      group.addEventListener("entered", () => {
+        setTimeout(() => group.classList.add("settled"), kids.length * 80 + 900);
+      }, { once: true });
+      watch(group);
+    });
+
+    /* hero numbers count up: "40+" → 0…40 then the "+" */
+    document.querySelectorAll(".hero-stats strong").forEach((el, n) => {
+      const m = el.textContent.trim().match(/^(\d+)(.*)$/);
+      if (!m) return;
+      const target = Number(m[1]), suffix = m[2];
+      el.textContent = `0${suffix}`;
+      const start = performance.now() + 500 + n * 120;
+      const DUR = 1300;
+      const step = (t) => {
+        const p = Math.min(1, Math.max(0, (t - start) / DUR));
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = `${Math.round(target * eased)}${suffix}`;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+
+    if (finePointer) {
+      /* project cards: 3D tilt toward the cursor + moving glare */
+      document.querySelectorAll(".proj-card").forEach((card) => {
+        const move = rafThrottle((e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+          card.style.setProperty("--ry", `${(x - 0.5) * 7}deg`);
+          card.style.setProperty("--rx", `${(0.5 - y) * 6}deg`);
+          card.style.setProperty("--mx", `${x * 100}%`);
+          card.style.setProperty("--my", `${y * 100}%`);
+        });
+        card.addEventListener("pointermove", move);
+        card.addEventListener("pointerleave", () => {
+          card.style.setProperty("--rx", "0deg");
+          card.style.setProperty("--ry", "0deg");
+        });
+      });
+
+      /* main buttons lean toward the cursor (magnetic) */
+      document.querySelectorAll(".btn-primary, .btn-secondary, .cta-pill").forEach((btn) => {
+        const move = rafThrottle((e) => {
+          const r = btn.getBoundingClientRect();
+          const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+          btn.style.translate = `${dx * 0.14}px ${dy * 0.22}px`;
+        });
+        btn.addEventListener("pointermove", move);
+        btn.addEventListener("pointerleave", () => { btn.style.translate = ""; });
+      });
+    }
+  }
+
+  /* scroll progress line */
+  {
+    const bar = document.createElement("div");
+    bar.className = "scroll-progress";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+    const update = rafThrottle(() => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+    });
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
   }
 
   /* ---------- 2. Header stuck state + nav scrollspy ---------- */
@@ -220,6 +394,7 @@
         v.controls = true;
         v.playsInline = true;
         v.preload = "metadata";
+        protectVideo(v);
         frame.appendChild(v);
         liveVideos.add(v);
         // listeners are attached once, when the video element is created
@@ -285,7 +460,7 @@
       dragX = e.clientX; dragStartRot = rot; dragMoved = false;
       drifting = false;
       setAnimated(false);
-      cgStage.setPointerCapture(e.pointerId);
+      try { cgStage.setPointerCapture(e.pointerId); } catch (_) { /* pointer already gone */ }
       lastAct = Date.now();
     });
     cgStage.addEventListener("pointermove", (e) => {
@@ -339,7 +514,7 @@
       if (e.pointerType !== "mouse") return; // touch scrolls natively
       down = true; moved = false; startX = e.clientX; startL = row.scrollLeft;
       row.classList.add("dragging");
-      row.setPointerCapture(e.pointerId);
+      try { row.setPointerCapture(e.pointerId); } catch (_) { /* pointer already gone */ }
     });
     row.addEventListener("pointermove", (e) => {
       if (!down) return;
