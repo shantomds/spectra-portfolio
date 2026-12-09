@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moves Front Desk · Vibe Coding | Sakib Hossen</title>
+<meta name="description" content="Moves Front Desk — a visitor check-in app for Moves Education: QR self check-in, a live counselor queue, reports and Excel exports, running offline as one Windows program.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Moves Front Desk · Vibe Coding | Sakib Hossen">
+<meta property="og:description" content="Moves Front Desk — a visitor check-in app for Moves Education: QR self check-in, a live counselor queue, reports and Excel exports, running offline as one Windows program.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter+Tight:wght@400;500;600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/styles.css?v=44">
+</head>
+<body class="subpage">
+
+  <header class="sub-header">
+    <a class="wordmark" href="../index.html">Portfolio</a>
+    <a class="back-link" href="../index.html#vibe">← All projects</a>
+  </header>
+
+  <main class="sub-main">
+    <div class="camp-head reveal">
+      <p class="camp-kicker">Vibe Coding · Office web app</p>
+      <h1 class="camp-title">Moves <em>Front Desk</em></h1>
+      <p class="camp-intro">Visitor check-in for a student counselling office. Students scan a QR code, and the front desk sees everyone in one live queue.</p>
+    </div>
+
+    <div class="vibe-grid vibe-flip">
+      <div class="vibe-media vibe-shots">
+        <img class="shot-pc" src="../assets/frontdesk/shot-pc.webp" alt="Moves Front Desk — today’s visitors with counselor, status and actions (sample data)" loading="lazy" decoding="async" width="1200" height="750">
+        <img class="shot-phone" src="../assets/frontdesk/shot-phone.webp" alt="Student self check-in on a phone, in English and Bangla" loading="lazy" decoding="async" width="340" height="736">
+      </div>
+      <div class="vibe-body">
+        <p class="vibe-desc">A front desk system I vibe-coded for <strong>Moves Education</strong>. Students scan the QR poster on the office Wi-Fi and check themselves in, in English or Bangla. The desk hears a beep and the visit drops into <strong>Today</strong>: pick a counselor, start the session, finish it with a note, or mark that the student left.</p>
+        <p class="vibe-desc">Every student gets a profile with their full visit history. Reports cover the last 7 days, 30 days, this month or 12 months, and every list downloads as Excel. Old paper and spreadsheet records come in through an import, and the app backs itself up every day.</p>
+        <p class="vibe-desc">It runs <strong>offline on the front desk laptop</strong>, with all data in one file. It ships as a single Windows program with nothing to install, and an optional online version runs on a free cloud server so staff can log in from anywhere.</p>
+        <ul class="vibe-chips" aria-label="Stack">
+          <li>Node.js</li>
+          <li>Express</li>
+          <li>SQLite</li>
+          <li>QR self check-in</li>
+          <li>Excel reports</li>
+          <li>Single .exe</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="sg" aria-labelledby="sg-frontdesk">
+      <div class="sg-head reveal">
+        <p class="camp-kicker">Inside the app</p>
+        <h2 class="sg-title" id="sg-frontdesk">The whole front desk, <em>screen by screen</em></h2>
+        <p class="sg-intro">Screens from a test copy filled with made-up students (no real visitor data). Click any screen to see it full size.</p>
+      </div>
+      <div class="sg-grid">
+        <figure class="sg-item reveal">
+          <button class="sg-shot" type="button" data-full="../assets/frontdesk/g-reports.webp" aria-label="Enlarge: Reports"><img src="../assets/frontdesk/g-reports.webp" alt="Reports" loading="lazy" decoding="async" width="1440" height="900"></button>
+          <figcaption><b>Reports</b><span>Visits, new and returning students, counselor workload, and daily and monthly trends, for 7 days up to 12 months. One click sends it to Excel.</span></figcaption>
+        </figure>
+        <figure class="sg-item reveal">
+          <button class="sg-shot" type="button" data-full="../assets/frontdesk/g-checkin.webp" aria-label="Enlarge: Walk-in check-in"><img src="../assets/frontdesk/g-checkin.webp" alt="Walk-in check-in" loading="lazy" decoding="async" width="1440" height="900"></button>
+          <figcaption><b>Walk-in check-in</b><span>Find a returning student by name or number, or add a new one. A photo of the paper form can be attached.</span></figcaption>
+        </figure>
+        <figure class="sg-item reveal">
+          <button class="sg-shot" type="button" data-full="../assets/frontdesk/g-students.webp" aria-label="Enlarge: Students"><img src="../assets/frontdesk/g-students.webp" alt="Students" loading="lazy" decoding="async" width="1440" height="900"></button>
+          <figcaption><b>Students</b><span>Every student with their country, counselor and last visit. Any profile downloads as a PDF or Excel sheet.</span></figcaption>
+        </figure>
+        <figure class="sg-item reveal">
+          <button class="sg-shot" type="button" data-full="../assets/frontdesk/g-qr.webp" aria-label="Enlarge: QR poster"><img src="../assets/frontdesk/g-qr.webp" alt="QR poster" loading="lazy" decoding="async" width="1440" height="900"></button>
+          <figcaption><b>QR poster</b><span>Print the check-in poster for the office Wi-Fi. Turn the code off or issue a new one at any time.</span></figcaption>
+        </figure>
+        <figure class="sg-item reveal">
+          <button class="sg-shot" type="button" data-full="../assets/frontdesk/g-today-light.webp" aria-label="Enlarge: Light and dark mode"><img src="../assets/frontdesk/g-today-light.webp" alt="Light and dark mode" loading="lazy" decoding="async" width="1440" height="900"></button>
+          <figcaption><b>Light and dark mode</b><span>The Today queue in light mode; the desk can switch whenever it likes.</span></figcaption>
+        </figure>
+        <figure class="sg-item reveal">
+          <button class="sg-shot" type="button" data-full="../assets/frontdesk/g-settings.webp" aria-label="Enlarge: Settings"><img src="../assets/frontdesk/g-settings.webp" alt="Settings" loading="lazy" decoding="async" width="1440" height="900"></button>
+          <figcaption><b>Settings</b><span>The office sets its own counselors, reasons for visiting, countries and programs. Students pick from these on their phones.</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="sg-head sg-head-sm reveal">
+        <h3 class="sg-title sg-title-sm">Student check-in, on their own phone</h3>
+        <p class="sg-intro">Students scan the poster and check themselves in, in English or Bangla. No app to install.</p>
+      </div>
+      <div class="sg-phones">
+        <figure class="sg-phone reveal">
+          <img src="../assets/frontdesk/shot-phone.webp" alt="Scan the QR: new or returning?" loading="lazy" decoding="async" width="340" height="736">
+          <figcaption>Scan the QR: new or returning?</figcaption>
+        </figure>
+        <figure class="sg-phone reveal">
+          <img src="../assets/frontdesk/p-new-phone.webp" alt="New students fill in one short form" loading="lazy" decoding="async" width="360" height="780">
+          <figcaption>New students fill in one short form</figcaption>
+        </figure>
+        <figure class="sg-phone reveal">
+          <img src="../assets/frontdesk/p-old-phone.webp" alt="Returning students just type their number" loading="lazy" decoding="async" width="360" height="780">
+          <figcaption>Returning students just type their number</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <p class="sub-back"><a class="btn btn-secondary" href="../index.html#vibe">← Back to all projects</a></p>
+  </main>
+
+  <script src="../js/main.js?v=40" defer></script>
+</body>
+</html>

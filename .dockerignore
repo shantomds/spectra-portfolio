@@ -4,3 +4,8 @@ README.md
 *.md
 .DS_Store
 Thumbs.db
+_archive
+_demo
+dist
+node_modules
+scripts

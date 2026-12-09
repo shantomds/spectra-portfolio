@@ -1,118 +1,65 @@
-# Spectra Studio — Sakib Hossen Portfolio
+# STEVE — Sakib Hossen Portfolio (Spectra Studio)
 
-Modern SaaS-style portfolio for **Sakib Hossen (Shanto / Steve)**  
-Brand: **Spectra Studio** · Colors: `#2E1248` `#4B1E73` `#8C5BFF` `#0F0F14`
+Static portfolio site: plain HTML + CSS + vanilla JS, no framework.
+Look: warm off-white canvas, frosted glass, Playfair Display + Inter Tight + Inter.
 
-**Project location (F: drive):** `F:\Automation projects\Spectra-Portfolio`
+## Folder map
 
----
-
-## Preview locally (no Docker)
-
-Double-click `index.html`  
-or in PowerShell:
-
-```powershell
-start F:\Automation projects\Spectra-Portfolio\index.html
+```
+index.html                 home page (hero → about → education → services → work → motion → vibe coding → contact)
+projects/*.html            case-study pages (2 campaigns, 3 vibe-coding tools)
+css/styles.css             all styles (tokens at the top)
+js/main.js                 shared behaviour: reveal-on-scroll, nav, lightbox, 3D video ring, sliders, visit counter
+js/selected-gallery.js     curved WebGL poster carousel (Work section) — the WORKS list lives at the top
+assets/
+  work/ editorial/         gallery posters (.webp, 800px wide)
+  campaign/                campaign case-study images
+  videos/                  reels + posters for the Motion ring
+  icons/ brand/            tool icons, favicon, logo
+  vendor/ogl/              OGL WebGL library (only the modules the gallery imports are loaded)
+scripts/build.mjs          copies the public files into dist/
+_archive/                  NOT deployed — original full-size images, unused assets, parked JS experiments
+_demo/                     NOT deployed — Pinpost demo-video storyboard (used by ../scripts/render-pinpost.py)
 ```
 
-Or serve with Node:
+## Common edits
+
+- **Add / change a gallery poster:** drop an 800px-wide `.webp` in `assets/work/` and add an entry to `WORKS` in `js/selected-gallery.js`. The hero "52 works" counts every piece on the site (30 posters + 2 campaigns + 14 reels + The Storyteller + 5 vibe-coding projects) — update both numbers in `index.html` when you add or remove work.
+- **Add a reel:** add `video-NN.mp4` + `video-NN-poster.jpg` in `assets/videos/` and raise the count in the `VIDEOS` list in `js/main.js`.
+- **After editing CSS or JS:** bump the `?v=` number on the `<link>` / `<script>` tags in `index.html` and `projects/*.html` so browsers fetch the new file.
+
+## Run locally
 
 ```powershell
-cd F:\Automation projects\Spectra-Portfolio
-npx --yes serve -l 5500
+python scripts/serve.py 5510
 ```
 
-Then open: http://localhost:5500
+Open http://localhost:5510
 
----
+Don't use plain `python -m http.server` on Windows: it labels `.webp` images as
+generic downloads, so download managers like IDM grab them and the page shows
+empty boxes. `scripts/serve.py` sets the right file types.
 
-## Deploy on Coolify
-
-Docker is **not** installed on this PC yet. Coolify needs a Linux server (VPS) with Docker.
-
-### 1. Get a cheap VPS
-Recommended: Hetzner / DigitalOcean / Contabo — Ubuntu 22.04+, 1–2 GB RAM is enough.
-
-### 2. Install Coolify on the server
-SSH into the VPS and run:
-
-```bash
-curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash
-```
-
-Open: `http://YOUR_SERVER_IP:8000` and finish setup.
-
-### 3. Deploy this portfolio
-
-**Option A — Git (best)**  
-1. Push `F:\Automation projects\Spectra-Portfolio` to GitHub/GitLab.  
-2. In Coolify: **+ New Resource → Public/Private Repository**.  
-3. Select this repo.  
-4. Build pack: **Dockerfile** (auto-detected).  
-5. Port: **80**.  
-6. Deploy. Add your domain + free SSL.
-
-**Option B — Docker Compose upload / server path**  
-1. Upload the folder to the server (SFTP / `scp`).  
-2. Coolify → **Docker Compose** empty or Dockerfile deploy pointing at the folder.  
-3. Port **80** (or map as needed).
-
-**Option C — Static site (if Coolify static build)**  
-Build command: none · Publish directory: project root · uses nginx Dockerfile above.
-
-### 4. Local Docker test (after installing Docker Desktop on Windows)
+## Deploy — Cloudflare Pages
 
 ```powershell
-cd F:\Automation projects\Spectra-Portfolio
+npm install
+npm run deploy
+```
+
+`npm run deploy` runs `npm run build` (creates `dist/` with only the public files) and uploads `dist/`.
+If you use the Cloudflare dashboard's Git integration instead, set **Build command** `npm run build` and **Output directory** `dist`.
+
+## Deploy — Docker / Coolify
+
+```powershell
 docker compose up --build -d
 ```
 
-Open: http://localhost:8080
-
----
-
-## Install Coolify later (summary)
-
-| Step | Action |
-|------|--------|
-| 1 | Buy Ubuntu VPS |
-| 2 | Run Coolify install script |
-| 3 | Push this folder to Git |
-| 4 | Coolify → New → Dockerfile → Port 80 |
-| 5 | Point domain DNS to server |
-
-Self-hosted Coolify is free; you only pay for the VPS.
-
----
-
-## Project structure
-
-```
-F:\Automation projects\Spectra-Portfolio\
-  index.html
-  css\styles.css
-  js\main.js
-  assets\work\          ← your designs copied from F:\Designs for portfolio
-  Dockerfile
-  docker-compose.yml
-  nginx.conf
-  README.md
-```
+Open http://localhost:8080. The Dockerfile copies `index.html`, `css/`, `js/`, `projects/` and `assets/` into nginx (port 80).
 
 ## Contact wired in
 
-- WhatsApp: +8801406313103  
-- Email: Shantomds422@gmail.com  
-- Social: Facebook, Spectra Studio FB, Behance, Instagram, Pinterest  
-
-## Sections
-
-1. About / Hero  
-2. Dashboard  
-3. Experience  
-4. Work showcase (filters + lightbox)  
-5. Pricing (discuss-based)  
-6. Contact  
-
-Glass buttons + moving purple gradients match your SaaS references.
+- WhatsApp: +8801406313103
+- Email: Shantomds422@gmail.com
+- Social: Behance, Instagram, Facebook, Pinterest, Spectra Studio FB

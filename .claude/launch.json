@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "portfolio", "runtimeExecutable": "python", "runtimeArgs": ["scripts/serve.py", "5510"], "port": 5510 }
+  ]
+}

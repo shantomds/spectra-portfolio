@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1280px; height:720px; overflow:hidden; background:#000; }
+  body { font-family:'Fira Sans',sans-serif; color:#f5f5f0; position:relative; }
+  .mono { font-family:'Fira Code',monospace; }
+  .acc { color:#d9ff00; }
+  #stage { position:relative; width:1280px; height:720px; background:#000; overflow:hidden; }
+  #stage::before { content:""; position:absolute; width:620px; height:620px; top:-220px; right:-160px;
+    border-radius:50%; filter:blur(120px); background:radial-gradient(circle, rgba(217,255,0,.13), transparent 65%); }
+  #stage::after { content:""; position:absolute; width:560px; height:560px; bottom:-200px; left:-160px;
+    border-radius:50%; filter:blur(120px); background:radial-gradient(circle, rgba(217,255,0,.09), transparent 60%); }
+
+  .scene { position:absolute; inset:0; opacity:0; }
+
+  .mark { width:56px; height:56px; border-radius:14px; background:#d9ff00; overflow:hidden;
+    border:1px solid rgba(217,255,0,.5); box-shadow:0 0 30px rgba(217,255,0,.35); }
+  .mark img { width:100%; height:100%; object-fit:cover; }
+
+  /* pipeline strip (horizontal) */
+  .pnode { position:absolute; top:250px; width:176px; height:100px; border-radius:14px;
+    background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.1);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    opacity:0; transform:translateY(26px); }
+  .pnode .t { font-size:15.5px; font-weight:600; text-align:center; }
+  .pnode .s { font-size:11px; color:#9a9a92; font-family:'Fira Code',monospace; text-align:center; }
+  .pnode .ic { width:40px; height:40px; border-radius:10px; background:rgba(217,255,0,.1);
+    display:flex; align-items:center; justify-content:center; margin-bottom:2px; }
+  .pnode .ic svg { width:20px; height:20px; stroke:#d9ff00; }
+  .pwire { position:absolute; top:296px; height:2px;
+    background:linear-gradient(90deg,rgba(217,255,0,.5),rgba(217,255,0,.1));
+    transform-origin:left; transform:scaleX(0); }
+
+  /* dashboard mockup */
+  .dash { position:absolute; left:90px; top:150px; width:1100px; border-radius:18px;
+    background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.1); overflow:hidden;
+    box-shadow:0 40px 100px rgba(0,0,0,.75); }
+  .dash-top { display:flex; align-items:center; gap:14px; padding:16px 20px;
+    background:rgba(255,255,255,.05); border-bottom:1px solid rgba(255,255,255,.08); }
+  .dash-top .mark { width:40px; height:40px; border-radius:11px; }
+  .dash-top .n { font-size:16px; font-weight:700; }
+  .dash-top .s { font-size:11px; color:#9a9a92; font-family:'Fira Code',monospace; }
+  .chipd { font-family:'Fira Code',monospace; font-size:11px; color:#9a9a92;
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:13px; padding:4px 12px; }
+  .chipd b { color:#f5f5f0; }
+  .btnx { display:inline-block; font-size:14px; font-weight:700; border-radius:12px; padding:11px 20px;
+    background:linear-gradient(135deg,#e2ff2e,#d9ff00); color:#0a0a05; }
+  .pbar { height:12px; border-radius:7px; background:rgba(255,255,255,.07); overflow:hidden; margin-top:16px; }
+  .pfill { height:100%; width:0%; background:linear-gradient(90deg,#a8cc00,#d9ff00); border-radius:7px; }
+  .plabel { font-family:'Fira Code',monospace; font-size:12px; color:#9a9a92; margin-top:12px; }
+
+  /* suggestion cards */
+  .scard { position:absolute; top:0; width:340px; border-radius:14px; overflow:hidden;
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); opacity:0; }
+  .scard .thumb { width:100%; height:200px; object-fit:cover; display:block; }
+  .scard .bd { padding:16px 18px; }
+  .scard .pr { font-family:'Fira Code',monospace; font-size:11px; color:#d9ff00; margin-bottom:7px; }
+  .scard .cap { font-size:15px; font-weight:600; line-height:1.35; }
+  .scard .ap { position:absolute; top:14px; right:14px; font-size:12px; font-weight:700;
+    background:#d9ff00; color:#0a0a05; border-radius:10px; padding:6px 13px; opacity:0; }
+  .scard .ratio { position:absolute; top:14px; left:14px; font-family:'Fira Code',monospace; font-size:11px;
+    background:rgba(0,0,0,.65); border-radius:8px; padding:4px 10px; color:#d9ff00; }
+
+  /* generating */
+  .genbar { position:absolute; height:12px; border-radius:7px; background:rgba(255,255,255,.07); overflow:hidden; }
+  .genfill { height:100%; width:0%; background:linear-gradient(90deg,#a8cc00,#d9ff00); border-radius:7px; }
+  .genlabel { position:absolute; font-family:'Fira Code',monospace; font-size:12px; color:#9a9a92; }
+  .gimg { position:absolute; width:500px; height:380px; object-fit:cover; border-radius:14px;
+    box-shadow:0 30px 80px rgba(0,0,0,.8); opacity:0; }
+  .gtag { position:absolute; font-family:'Fira Code',monospace; font-size:12px; color:#0a0a05;
+    background:#d9ff00; border-radius:9px; padding:6px 13px; font-weight:700; opacity:0; }
+
+  /* pin */
+  .pincard { position:absolute; width:300px; border-radius:16px; overflow:hidden;
+    background:#fff; color:#111; box-shadow:0 40px 90px rgba(0,0,0,.85); opacity:0; transform:translateY(24px); }
+  .pincard img { width:100%; height:300px; object-fit:cover; display:block; }
+  .pincard .cap2 { padding:16px 18px; font-size:14px; font-weight:600; color:#111; line-height:1.4; }
+  .pinbadge { position:absolute; display:flex; align-items:center; gap:10px;
+    background:#111; border:1px solid #d9ff00; border-radius:14px; padding:13px 20px; opacity:0; }
+  .pinbadge .dot { width:12px; height:12px; border-radius:50%; background:#d9ff00; box-shadow:0 0 18px #d9ff00; }
+  .pinbadge .t { font-family:'Fira Code',monospace; font-size:13.5px; color:#f5f5f0; }
+
+  .endtitle { position:absolute; left:0; right:0; top:300px; text-align:center;
+    font-family:'Fira Sans',sans-serif; font-weight:800; font-size:56px; letter-spacing:-1px; opacity:0; }
+  .endsub { position:absolute; left:0; right:0; top:420px; text-align:center;
+    font-family:'Fira Code',monospace; font-size:16px; color:#9a9a92; opacity:0; }
+  .endmark { position:absolute; left:603px; top:178px; width:74px; height:74px; border-radius:18px; opacity:0; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- S0 intro 0–3.6 -->
+  <div class="scene" id="s0">
+    <div class="mark" id="s0mark" style="left:592px;top:210px"><img src="img/logo.jpg"></div>
+    <div id="s0title" style="position:absolute;left:0;right:0;top:290px;text-align:center;font-weight:800;font-size:60px;letter-spacing:-1px;">Pinpost</div>
+    <div id="s0sub" class="mono" style="position:absolute;left:0;right:0;top:390px;text-align:center;font-size:17px;color:#9a9a92;">OpenAI → Pinterest · <span class="acc">on autopilot</span></div>
+  </div>
+
+  <!-- S1 pipeline 3.8–9.4 -->
+  <div class="scene" id="s1">
+    <div class="mono" style="position:absolute;left:0;right:0;top:180px;text-align:center;font-size:14px;color:#9a9a92;letter-spacing:3px;">THE PIPELINE</div>
+    <div class="pnode" id="p1" style="left:84px"><div class="ic"><svg fill="none" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div><div class="t">Pinterest refs</div><div class="s">hunt inspiration</div></div>
+    <div class="pwire" id="pw1" style="left:260px;width:56px"></div>
+    <div class="pnode" id="p2" style="left:316px"><div class="ic"><svg fill="none" viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></div><div class="t">Prompt bank</div><div class="s">LLM · 30–50 ideas</div></div>
+    <div class="pwire" id="pw2" style="left:492px;width:56px"></div>
+    <div class="pnode" id="p3" style="left:548px"><div class="ic"><svg fill="none" viewBox="0 0 24 24"><path d="m12 3 1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3z"/></svg></div><div class="t">OpenAI paints</div><div class="s">one at a time</div></div>
+    <div class="pwire" id="pw3" style="left:724px;width:56px"></div>
+    <div class="pnode" id="p4" style="left:780px"><div class="ic"><svg fill="none" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div><div class="t">You approve</div><div class="s">reject the misses</div></div>
+    <div class="pwire" id="pw4" style="left:956px;width:56px"></div>
+    <div class="pnode" id="p5" style="left:1012px"><div class="ic"><svg fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></div><div class="t">Auto-pinned</div><div class="s">board: ai-slops</div></div>
+  </div>
+
+  <!-- S2 build bank 9.6–16.8 -->
+  <div class="scene" id="s2">
+    <div class="dash">
+      <div class="dash-top">
+        <div class="mark"><img src="img/logo.jpg"></div>
+        <div><div class="n">Pinpost</div><div class="s">openai → pinterest</div></div>
+        <div style="flex:1"></div>
+        <div class="chipd"><b id="bankCount">0</b> prompts banked</div>
+      </div>
+      <div style="padding:18px 22px 24px">
+        <div class="btnx" id="bb">Build bank</div>
+        <div class="pbar"><div class="pfill" id="pfill"></div></div>
+        <div class="plabel" id="plabel">hunting Pinterest refs…</div>
+      </div>
+    </div>
+    <div class="mono" id="s2cap" style="position:absolute;left:90px;top:600px;font-size:13.5px;color:#9a9a92;"></div>
+  </div>
+
+  <!-- S3 suggestions 17–24 -->
+  <div class="scene" id="s3">
+    <div class="mono" style="position:absolute;left:90px;top:110px;font-size:13px;color:#9a9a92;letter-spacing:2px;">SUGGESTIONS — APPROVE THE GOOD ONES</div>
+    <div class="scard" id="c1" style="left:90px;top:170px">
+      <span class="ratio">4:5</span>
+      <img class="thumb" src="img/ref1.jpg">
+      <div class="bd"><div class="pr">PROMPT · moody portrait, low angle, film grain</div>
+      <div class="cap">"Every face you show the world is just another mask."</div></div>
+      <div class="ap" id="ap1">APPROVED ✓</div>
+    </div>
+    <div class="scard" id="c2" style="left:470px;top:170px">
+      <span class="ratio">9:16</span>
+      <img class="thumb" src="img/rec2.png">
+      <div class="bd"><div class="pr">PROMPT · matte still life, glass skin, studio light</div>
+      <div class="cap">"Glass skin, matte light — the quiet shelf."</div></div>
+      <div class="ap" id="ap2">APPROVED ✓</div>
+    </div>
+    <div class="scard" id="c3" style="left:850px;top:170px">
+      <span class="ratio">4:5</span>
+      <img class="thumb" src="img/rec1.png">
+      <div class="bd"><div class="pr">PROMPT · sunny street, trike campaign, bold type</div>
+      <div class="cap">"Three wheels, one statement — Miso."</div></div>
+      <div class="ap" id="ap3">APPROVED ✓</div>
+    </div>
+  </div>
+
+  <!-- S4 generating 24.2–31 -->
+  <div class="scene" id="s4">
+    <div class="mono" style="position:absolute;left:0;right:0;top:120px;text-align:center;font-size:14px;color:#9a9a92;letter-spacing:3px;">OPENAI IS PAINTING</div>
+    <div class="genbar" style="left:340px;top:200px;width:600px"><div class="genfill" id="genfill"></div></div>
+    <div class="genlabel" style="left:340px;top:230px" id="genlbl">generating via OpenAI…</div>
+    <img class="gimg" id="gimg" src="img/rec1.png" style="left:120px;top:270px;width:500px">
+    <img class="gimg" id="gimg2" src="img/rec2.png" style="left:660px;top:270px;width:500px">
+    <div class="gtag" id="gt1" style="left:120px;top:270px">APPROVED ✓</div>
+    <div class="gtag" id="gt2" style="left:660px;top:270px">APPROVED ✓</div>
+  </div>
+
+  <!-- S5 pin 31.2–35 -->
+  <div class="scene" id="s5">
+    <div class="pincard" id="pincard1" style="left:240px;top:120px">
+      <img src="img/rec1.png">
+      <div class="cap2">Miso campaign — three wheels, one statement. Live on the board.</div>
+    </div>
+    <div class="pincard" id="pincard2" style="left:600px;top:200px">
+      <img src="img/rec2.png">
+      <div class="cap2">Product still life — glass skin, matte light. 2026.</div>
+    </div>
+    <div class="pinbadge" id="pinbadge" style="left:185px;top:520px">
+      <div class="dot"></div><div class="t">Pinned to ai-slops ✓</div>
+    </div>
+  </div>
+
+  <!-- S6 outro 35.2–40 -->
+  <div class="scene" id="s6">
+    <div class="mark endmark" id="endmark"><img src="img/logo.jpg"></div>
+    <div class="endtitle" id="endt">Design × Automation × AI</div>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+const ph = (t, start, dur) => clamp01((t - start) / dur);
+const ease = (p) => 1 - Math.pow(1 - p, 3);
+const fadeIn = (el, p) => { el.style.opacity = ease(p); };
+
+window.seek = function (t) {
+  const show = (el, o) => { el.style.opacity = o; };
+
+  /* S0 intro 0–3.6 */
+  const p0 = ph(t, 0.2, 2.6), o0 = 1 - clamp01((t - 3.1) / 0.5);
+  show($("s0"), o0);
+  $("s0mark").style.transform = `scale(${0.6 + ease(Math.min(1, p0 * 2)) * 0.4})`;
+  fadeIn($("s0title"), clamp01((p0 - 0.25) / 0.6));
+  fadeIn($("s0sub"), clamp01((p0 - 0.6) / 0.4));
+
+  /* S1 pipeline 3.8–9.4 */
+  const on1 = t > 3.8 && t < 9.4;
+  show($("s1"), on1 ? 1 : 0);
+  const nodes = [$("p1"), $("p2"), $("p3"), $("p4"), $("p5")];
+  const wires = [$("pw1"), $("pw2"), $("pw3"), $("pw4")];
+  nodes.forEach((n, i) => {
+    const p = ease(ph(t, 4.2 + i * 0.8, 0.5));
+    n.style.opacity = p; n.style.transform = `translateY(${(1 - ease(p)) * 26}px)`;
+  });
+  wires.forEach((w, i) => {
+    const p = clamp01(ph(t, 4.7 + i * 0.8, 0.45));
+    w.style.transform = `scaleX(${p})`;
+  });
+  if (t > 9.4) { nodes.forEach((n) => (n.style.opacity = 0)); wires.forEach((w) => (w.style.transform = "scaleX(0)")); show($("s1"), 0); }
+
+  /* S2 build bank 9.6–16.8 */
+  const o2 = 1 - clamp01((t - 16.3) / 0.5);
+  show($("s2"), t > 9.6 && t < 16.8 ? o2 : 0);
+  const pb = ease(ph(t, 10.6, 4.4));
+  $("pfill").style.width = (pb * 100).toFixed(1) + "%";
+  $("bankCount").textContent = Math.round(pb * 32);
+  $("plabel").textContent = pb < 0.45 ? "hunting Pinterest refs…" : pb < 0.85 ? "writing 30–50 prompts (LLM)…" : "bank ready — 32 prompts ✓";
+  $("s2cap").textContent = pb >= 0.99 ? "one click — and the bank builds itself" : "";
+
+  /* S3 suggestions 17–24 */
+  const on3 = t > 17 && t < 24;
+  show($("s3"), on3 ? 1 : 0);
+  [["c1", 17.3], ["c2", 17.8], ["c3", 18.3]].forEach(([id, st]) => {
+    const el = $(id); if (!el) return;
+    el.style.opacity = ease(clamp01((t - st) / 0.7));
+    el.style.transform = `translateY(${(1 - ease(clamp01((t - st) / 0.7))) * 36}px)`;
+  });
+  $("ap1").style.opacity = clamp01(ph(t, 19.6, 0.35));
+  $("ap2").style.opacity = clamp01(ph(t, 20.4, 0.35));
+  $("ap3").style.opacity = clamp01(ph(t, 21.2, 0.35));
+
+  /* S4 generating 24.2–31 */
+  const on4 = t > 24 && t < 31;
+  show($("s4"), on4 ? 1 : 0);
+  const gp = ph(t, 24.6, 3.8);
+  $("genfill").style.width = (gp * 100).toFixed(1) + "%";
+  $("genlbl").textContent = gp < 0.5 ? "generating via OpenAI…" : "finishing touches…";
+  $("gimg").style.opacity = ease(clamp01((t - 26.8) / 0.8));
+  $("gimg2").style.opacity = ease(clamp01((t - 27.4) / 0.8));
+  $("gt1").style.opacity = clamp01(ph(t, 29.6, 0.4));
+  $("gt2").style.opacity = clamp01(ph(t, 29.9, 0.4));
+
+  /* S5 pin 31.2–35 */
+  const on5 = t > 31.2 && t < 35;
+  show($("s5"), on5 ? 1 : 0);
+  [["pincard1", 240, 120, "img/rec1.png"], ["pincard2", 600, 200, "img/rec2.png"]].forEach(([id, x, y, src], i) => {
+    const el = $(id);
+    if (!el) return;
+    el.style.left = x + "px"; el.style.top = y + "px";
+    el.querySelector("img").src = src;
+    el.style.opacity = ease(clamp01((t - (31.3 + i * 0.4)) / 0.7));
+    el.style.transform = `translateY(${(1 - ease(clamp01((t - (31.3 + i * 0.4)) / 0.7))) * 24}px)`;
+  });
+  $("pinbadge").style.opacity = clamp01(ph(t, 32.8, 0.4));
+
+  /* S6 outro 35.2–40 */
+  const o6 = clamp01(ph(t, 35.3, 0.7));
+  show($("s6"), t > 35 ? 1 : 0);
+  $("endt").style.opacity = ease(o6);
+  $("endt").style.transform = `translateY(${(1 - ease(o6)) * 30}px)`;
+  $("endmark").style.opacity = clamp01(ph(t, 35.9, 0.5));
+  $("endmark").style.transform = `scale(${0.7 + o6 * 0.3})`;
+};
+</script>
+</body>
+</html>
