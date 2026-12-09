@@ -3,7 +3,7 @@
    so the same file runs safely on every page.
 
    0. Media protection
-   1. Reveal on scroll        5. Motion — 3D video ring
+   1. Reveal on scroll        5. Motion — 3D video wheel
    2. Header + scrollspy      6. Campaign sliders
    3. Mobile nav              7. Visit counter
    4. Lightbox                                                    */
@@ -316,7 +316,65 @@
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
   }
 
-  /* ---------- 5. Motion — 3D circular video gallery ---------- */
+  /* ---------- 4b. App screen galleries (project pages): click to enlarge, ←/→ to browse ---------- */
+  const sgShots = [...document.querySelectorAll(".sg-shot")];
+  if (sgShots.length) {
+    const box = document.createElement("div");
+    box.className = "sg-lb";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", "Screen preview");
+    box.innerHTML = '<button class="sg-x" type="button" aria-label="Close">\u00d7</button>' +
+      '<button class="sg-prev" type="button" aria-label="Previous screen">\u2039</button>' +
+      '<button class="sg-next" type="button" aria-label="Next screen">\u203a</button>' +
+      '<figure><img alt=""><figcaption><b></b><span></span></figcaption></figure>';
+    document.body.appendChild(box);
+    const img = box.querySelector("img"), capB = box.querySelector("b"), capS = box.querySelector("figcaption span");
+    let at = 0, back = null;
+    const show = (i) => {
+      at = (i + sgShots.length) % sgShots.length;
+      const b = sgShots[at], cap = b.closest("figure").querySelector("figcaption");
+      img.src = b.dataset.full;
+      img.alt = b.querySelector("img").alt;
+      capB.textContent = cap.querySelector("b").textContent;
+      capS.textContent = cap.querySelector("span").textContent;
+    };
+    const close = () => {
+      box.classList.remove("open");
+      document.documentElement.classList.remove("lb-lock");
+      back && back.focus({ preventScroll: true });
+    };
+    sgShots.forEach((b, i) => b.addEventListener("click", () => {
+      back = b; show(i);
+      box.classList.add("open");
+      document.documentElement.classList.add("lb-lock");
+      box.querySelector(".sg-x").focus({ preventScroll: true });
+    }));
+    box.querySelector(".sg-x").addEventListener("click", close);
+    box.querySelector(".sg-prev").addEventListener("click", () => show(at - 1));
+    box.querySelector(".sg-next").addEventListener("click", () => show(at + 1));
+    box.addEventListener("click", (e) => { if (e.target === box) close(); });
+    document.addEventListener("keydown", (e) => {
+      if (!box.classList.contains("open")) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowLeft") show(at - 1);
+      else if (e.key === "ArrowRight") show(at + 1);
+    });
+    // Phones: swipe left / right to browse
+    let sx = null, sy = 0;
+    box.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    box.addEventListener("touchend", (e) => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      sx = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) show(at + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  }
+
+  /* ---------- 5. Motion — 3D video wheel (SaaS-style showcase) ----------
+     Drag / arrow keys / control bar to browse, click a side card to bring it forward and play,
+     click the front card to play or pause. Auto-advances every few seconds (with a progress
+     fill on the active step) while it is on screen, not hovered, not dragged and nothing plays. */
   const cgStage = document.getElementById("cgStage");
   const cgRing = document.getElementById("cgRing");
   if (cgStage && cgRing) {
@@ -327,22 +385,25 @@
         return { v: `assets/videos/video-${n}.mp4`, p: `assets/videos/video-${n}-poster.jpg` };
       }),
     ];
-    const cgCap = document.getElementById("cgCaption");
+    const cgCount = document.getElementById("cgCount");
+    const cgTrack = document.getElementById("cgTrack");
     const N = VIDEOS.length;
     const STEP = 360 / N;
-    const IDLE_MS = 5000;
-    const DRIFT = 0.003; // degrees per ms of idle spin (~3°/s)
+    const AUTO_MS = 4200;   // time on each reel before auto-advancing
+    const RESUME_MS = 2500; // quiet time after an interaction before auto-advance resumes
+    const TILT = -4;        // look down on the wheel a little
+    const pad = (n) => String(n).padStart(2, "0");
 
-    let rot = 0, current = 0, R = 0;
+    let rot = 0, current = 0, R = 0, progress = 0;
     let dragX = null, dragStartRot = 0, dragMoved = false, downSlide = null;
     let hovering = false, inView = false, lastAct = Date.now();
-    let rafId = 0, lastT = 0, drifting = false;
+    let rafId = 0, lastT = 0;
 
     const norm = (i) => ((i % N) + N) % N;
     const shortestTo = (a) => rot + ((((a - rot) % 360) + 540) % 360) - 180;
     const measure = () => {
-      const w = parseFloat(getComputedStyle(cgRing).getPropertyValue("--cg-w")) || 240;
-      R = Math.round(w / 2 / Math.tan(Math.PI / N));
+      const w = parseFloat(getComputedStyle(cgRing).getPropertyValue("--cg-w")) || 236;
+      R = Math.round(w / 2 / Math.tan(Math.PI / N)) + 24;
     };
 
     // build slides (activation is handled on pointerup — pointer capture swallows clicks)
@@ -351,10 +412,11 @@
       el.className = "cg-slide";
       el.dataset.i = i;
       el.tabIndex = 0;
-      el.setAttribute("aria-label", `Play reel ${i + 1}`);
+      el.setAttribute("aria-label", `Play reel ${i + 1} of ${N}`);
       el.innerHTML =
         `<img class="vc-poster" src="${vid.p}" alt="" loading="lazy" decoding="async">` +
-        '<span class="vc-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>' +
+        `<span class="vc-tag" aria-hidden="true">${pad(i + 1)}</span>` +
+        '<span class="vc-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Play reel</span>' +
         '<div class="vc-frame"></div>';
       el.addEventListener("keydown", (e) => {
         if (e.key !== "Enter" && e.key !== " ") return;
@@ -365,17 +427,37 @@
       return el;
     });
 
+    // step dots in the control bar
+    const segs = VIDEOS.map((_, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "cg-seg";
+      b.setAttribute("aria-label", `Reel ${i + 1}`);
+      b.addEventListener("click", () => { lastAct = Date.now(); select(i, false); });
+      cgTrack?.appendChild(b);
+      return b;
+    });
+
     const placeSlides = () => {
       slides.forEach((el, i) => { el.style.transform = `rotateY(${i * STEP}deg) translateZ(${R}px)`; });
     };
-    let lastCaption = -1;
+    let lastShown = -1;
     const apply = () => {
-      cgRing.style.transform = `translateZ(${-R}px) rotateY(${rot}deg)`;
-      if (current !== lastCaption) {
-        slides.forEach((el, i) => el.classList.toggle("is-active", i === current));
-        if (cgCap) cgCap.textContent = `Reel ${current + 1} / ${N} — click to play`;
-        lastCaption = current;
-      }
+      cgRing.style.transform = `translateZ(${-R}px) rotateX(${TILT}deg) rotateY(${rot}deg)`;
+      if (current === lastShown) return;
+      slides.forEach((el, i) => {
+        const d = Math.min(norm(i - current), norm(current - i)); // steps away from the front
+        el.style.setProperty("--d", d);
+        el.classList.toggle("is-active", d === 0);
+      });
+      segs.forEach((s, i) => {
+        s.classList.toggle("is-active", i === current);
+        if (i === current) s.setAttribute("aria-current", "true"); else s.removeAttribute("aria-current");
+      });
+      if (cgCount) cgCount.innerHTML = `<b>${pad(current + 1)}</b> / ${pad(N)}`;
+      lastShown = current;
+      progress = 0;
+      segs[current]?.style.setProperty("--p", reducedMotion ? 1 : 0);
     };
     const setAnimated = (on) => cgRing.classList.toggle("no-anim", !on);
 
@@ -399,7 +481,7 @@
         liveVideos.add(v);
         // listeners are attached once, when the video element is created
         v.addEventListener("play", () => slide.classList.add("is-playing"));
-        v.addEventListener("pause", () => slide.classList.remove("is-playing"));
+        v.addEventListener("pause", () => { slide.classList.remove("is-playing"); lastAct = Date.now(); });
         v.addEventListener("ended", () => slide.classList.remove("is-playing"));
       }
       v.play().catch(() => {});
@@ -417,7 +499,7 @@
       apply();
       if (autoplay) setTimeout(() => playSlide(slides[current]), 650);
     }
-    const activate = (i) => (norm(i) === current ? togglePlay(slides[current]) : select(i, true));
+    const activate = (i) => { lastAct = Date.now(); norm(i) === current ? togglePlay(slides[current]) : select(i, true); };
     const settle = () => {
       current = norm(Math.round(-rot / STEP));
       setAnimated(true);
@@ -425,21 +507,17 @@
       apply();
     };
 
-    /* idle drift — only runs while the ring is on screen */
+    /* auto-advance — only runs while the wheel is on screen */
     const tick = (t) => {
       rafId = 0;
       const dt = lastT ? Math.min(t - lastT, 50) : 16;
       lastT = t;
-      const idle = !reducedMotion && !hovering && dragX === null && !document.hidden &&
-        Date.now() - lastAct > IDLE_MS && !anyPlaying();
-      if (idle) {
-        if (!drifting) { drifting = true; setAnimated(false); }
-        rot -= DRIFT * dt;
-        current = norm(Math.round(-rot / STEP));
-        apply();
-      } else if (drifting) {
-        drifting = false;
-        settle();
+      const auto = !reducedMotion && !hovering && dragX === null && !document.hidden &&
+        Date.now() - lastAct > RESUME_MS && !anyPlaying();
+      if (auto) {
+        progress += dt / AUTO_MS;
+        if (progress >= 1) select(current + 1, false);
+        else segs[current]?.style.setProperty("--p", progress.toFixed(3));
       }
       if (inView) rafId = requestAnimationFrame(tick);
     };
@@ -450,7 +528,7 @@
         inView = e.isIntersecting;
         if (inView) startLoop();
         else { pauseAll(); if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } }
-      }, { rootMargin: "100px" }).observe(cgStage);
+      }, { threshold: 0.35 }).observe(cgStage);
     }
 
     /* drag to spin */
@@ -458,7 +536,6 @@
       if (e.button !== 0) return;
       downSlide = e.target.closest(".cg-slide");
       dragX = e.clientX; dragStartRot = rot; dragMoved = false;
-      drifting = false;
       setAnimated(false);
       try { cgStage.setPointerCapture(e.pointerId); } catch (_) { /* pointer already gone */ }
       lastAct = Date.now();
@@ -488,8 +565,12 @@
     const go = (dir) => { lastAct = Date.now(); select(current + dir, false); };
     document.getElementById("cgPrev")?.addEventListener("click", () => go(-1));
     document.getElementById("cgNext")?.addEventListener("click", () => go(1));
+    cgStage.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); slides[current].focus({ preventScroll: true }); }
+      if (e.key === "ArrowRight") { e.preventDefault(); go(1); slides[current].focus({ preventScroll: true }); }
+    });
 
-    // resize: re-measure without animating, so the ring does not swing around
+    // resize: re-measure without animating, so the wheel does not swing around
     let resizeTimer = 0;
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);

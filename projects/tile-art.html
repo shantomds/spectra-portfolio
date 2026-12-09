@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tile Art · Vibe Coding | Sakib Hossen</title>
+<meta name="description" content="Tile Art by X Ceramics Group — a nationwide art competition microsite: artwork submissions, public voting, a live leaderboard and blind live jury judging, in English and Bangla.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tile Art · Vibe Coding | Sakib Hossen">
+<meta property="og:description" content="Tile Art by X Ceramics Group — a nationwide art competition microsite: artwork submissions, public voting, a live leaderboard and blind live jury judging, in English and Bangla.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter+Tight:wght@400;500;600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/styles.css?v=44">
+</head>
+<body class="subpage">
+
+  <header class="sub-header">
+    <a class="wordmark" href="../index.html">Portfolio</a>
+    <a class="back-link" href="../index.html#vibe">← All projects</a>
+  </header>
+
+  <main class="sub-main">
+    <div class="camp-head reveal">
+      <p class="camp-kicker">Vibe Coding · Campaign microsite</p>
+      <h1 class="camp-title">Tile <em>Art</em></h1>
+      <p class="camp-intro">A nationwide art competition for X Ceramics Group. Artists submit their work, the public votes, and a jury judges live.</p>
+    </div>
+
+    <div class="vibe-grid vibe-flip">
+      <div class="vibe-media vibe-shots">
+        <img class="shot-pc" src="../assets/tileart/shot-pc.webp" alt="Tile Art homepage — submit your artwork, X Ceramics Group branding and hand-drawn doodles" loading="lazy" decoding="async" width="1200" height="750">
+        <img class="shot-phone" src="../assets/tileart/shot-phone.webp" alt="Tile Art on a phone, with the Bangla language switch" loading="lazy" decoding="async" width="340" height="736">
+      </div>
+      <div class="vibe-body">
+        <p class="vibe-desc">The campaign site I vibe-coded for <strong>Tile Art by X Ceramics Group</strong>, open to artists across Bangladesh. Participants sign up, get a Tile Art ID and upload up to three original artworks. Audience members get ten votes each, and a live leaderboard ranks everyone for the People’s Choice award.</p>
+        <p class="vibe-desc">The prizes are decided by a jury in <strong>live, blind judging sessions</strong>. The admin opens a panel, judges join from an invite link and are admitted from a lobby, and each artwork appears one at a time to be scored 1–10 or skipped. Judges never see the artist or anyone’s scores; only the admin’s private panel does. Two rounds narrow the entries down to 100 winners and the top three.</p>
+        <p class="vibe-desc">Everything works in English and Bangla, with Google sign-in, an AI help chat, a district-by-district map of who’s taking part and a full admin panel.</p>
+        <ul class="vibe-chips" aria-label="Stack">
+          <li>React Router (SSR)</li>
+          <li>PocketBase</li>
+          <li>Tailwind</li>
+          <li>Live judging</li>
+          <li>AI help chat</li>
+          <li>English · বাংলা</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="sg" aria-labelledby="sg-tileart">
+      <div class="sg-head reveal">
+        <p class="camp-kicker">Inside the app</p>
+        <h2 class="sg-title" id="sg-tileart">Every screen, from <em>sign-up to final score</em></h2>
+        <p class="sg-intro">Screens from a local test copy running the built-in demo: 12 sample artworks, 8 sample artists and three sample judges. Click any screen to see it full size.</p>
+      </div>
+      <div class="sg-grid">
+        <figure class="sg-item sg-feature reveal">
+          <button class="sg-shot" type="button" data-full="../assets/tileart/g-admin-live.webp" aria-label="Enlarge: Live judging, on the big screen"><img src="../assets/tileart/g-admin-live.webp" alt="Live judging, on the big screen" loading="lazy" decoding="async" width="1440" height="900"></button>
+          <figcaption><b>Live judging, on the big screen</b><span>The admin’s room during a session: one artwork in the middle, the judges around it, and a tick as each one scores. Pause, skip ahead or copy the invite link.</span></figcaption>
+        </figure>
+        <figure class="sg-item reveal">
+          <button class="sg-shot" type="button" data-full="../assets/tileart/g-judge-score.webp" aria-label="Enlarge: The judge’s screen"><img src="../assets/tileart/g-judge-score.webp" alt="The judge’s screen" loading="lazy" decoding="async" width="1440" height="900"></button>
+          <figcaption><b>The judge’s screen</b><span>One artwork at a time, scored 1 to 10, or X to skip it. Judges never see who made it or how anyone else scored.</span></figcaption>
+        </figure>
+        <figure class="sg-item reveal">
+          <button class="sg-shot" type="button" data-full="../assets/tileart/g-judge-lobby.webp" aria-label="Enlarge: Joining a panel"><img src="../assets/tileart/g-judge-lobby.webp" alt="Joining a panel" loading="lazy" decoding="async" width="1440" height="900"></button>
+          <figcaption><b>Joining a panel</b><span>Judges open their invite link, type their name and wait in a lobby until the admin lets them in.</span></figcaption>
+        </figure>
+        <figure class="sg-item reveal">
+          <button class="sg-shot" type="button" data-full="../assets/tileart/g-admin-judging.webp" aria-label="Enlarge: Setting up a panel"><img src="../assets/tileart/g-admin-judging.webp" alt="Setting up a panel" loading="lazy" decoding="async" width="1440" height="900"></button>
+          <figcaption><b>Setting up a panel</b><span>Pick the round, how many artworks and how long the invite link lasts. Demo mode lets the team rehearse with sample art before the real thing.</span></figcaption>
+        </figure>
+        <figure class="sg-item reveal">
+          <button class="sg-shot" type="button" data-full="../assets/tileart/g-admin.webp" aria-label="Enlarge: Admin overview"><img src="../assets/tileart/g-admin.webp" alt="Admin overview" loading="lazy" decoding="async" width="1440" height="900"></button>
+          <figcaption><b>Admin overview</b><span>Live counts of participants, artworks, votes and districts, refreshed every few seconds, with the latest activity and the top ten.</span></figcaption>
+        </figure>
+        <figure class="sg-item reveal">
+          <button class="sg-shot" type="button" data-full="../assets/tileart/g-home-s2.webp" aria-label="Enlarge: How it works"><img src="../assets/tileart/g-home-s2.webp" alt="How it works" loading="lazy" decoding="async" width="1440" height="900"></button>
+          <figcaption><b>How it works</b><span>Live campaign numbers on the homepage, then the three steps: register, upload, vote.</span></figcaption>
+        </figure>
+        <figure class="sg-item reveal">
+          <button class="sg-shot" type="button" data-full="../assets/tileart/g-home-s3.webp" aria-label="Enlarge: Art from every corner"><img src="../assets/tileart/g-home-s3.webp" alt="Art from every corner" loading="lazy" decoding="async" width="1440" height="900"></button>
+          <figcaption><b>Art from every corner</b><span>A map of all 64 districts, shaded by how many artworks each one has sent in.</span></figcaption>
+        </figure>
+        <figure class="sg-item reveal">
+          <button class="sg-shot" type="button" data-full="../assets/tileart/g-signup-aud.webp" aria-label="Enlarge: Two ways to join"><img src="../assets/tileart/g-signup-aud.webp" alt="Two ways to join" loading="lazy" decoding="async" width="1440" height="900"></button>
+          <figcaption><b>Two ways to join</b><span>Sign up as a participant or as an audience voter, with Google or by email.</span></figcaption>
+        </figure>
+        <figure class="sg-item reveal">
+          <button class="sg-shot" type="button" data-full="../assets/tileart/g-home-bn.webp" aria-label="Enlarge: Fully in Bangla"><img src="../assets/tileart/g-home-bn.webp" alt="Fully in Bangla" loading="lazy" decoding="async" width="1440" height="900"></button>
+          <figcaption><b>Fully in Bangla</b><span>One tap switches the whole site between English and Bangla.</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="sg-head sg-head-sm reveal">
+        <h3 class="sg-title sg-title-sm">Built for phones first</h3>
+        <p class="sg-intro">Most artists and voters arrive from social media on their phones, so every page, including the judge’s scoring screen, works one-handed.</p>
+      </div>
+      <div class="sg-phones">
+        <figure class="sg-phone reveal">
+          <img src="../assets/tileart/p-judge-phone.webp" alt="Judging from a phone" loading="lazy" decoding="async" width="360" height="780">
+          <figcaption>Judging from a phone</figcaption>
+        </figure>
+        <figure class="sg-phone reveal">
+          <img src="../assets/tileart/shot-phone.webp" alt="The homepage on a phone" loading="lazy" decoding="async" width="340" height="736">
+          <figcaption>The homepage on a phone</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <p class="sub-back"><a class="btn btn-secondary" href="../index.html#vibe">← Back to all projects</a></p>
+  </main>
+
+  <script src="../js/main.js?v=40" defer></script>
+</body>
+</html>

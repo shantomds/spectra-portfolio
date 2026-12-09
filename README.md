@@ -24,17 +24,21 @@ _demo/                     NOT deployed — Pinpost demo-video storyboard (used 
 
 ## Common edits
 
-- **Add / change a gallery poster:** drop an 800px-wide `.webp` in `assets/work/` and add an entry to `WORKS` in `js/selected-gallery.js`. Update the "30 works" counts in the `index.html` hero if the total changes.
+- **Add / change a gallery poster:** drop an 800px-wide `.webp` in `assets/work/` and add an entry to `WORKS` in `js/selected-gallery.js`. The hero "52 works" counts every piece on the site (30 posters + 2 campaigns + 14 reels + The Storyteller + 5 vibe-coding projects) — update both numbers in `index.html` when you add or remove work.
 - **Add a reel:** add `video-NN.mp4` + `video-NN-poster.jpg` in `assets/videos/` and raise the count in the `VIDEOS` list in `js/main.js`.
 - **After editing CSS or JS:** bump the `?v=` number on the `<link>` / `<script>` tags in `index.html` and `projects/*.html` so browsers fetch the new file.
 
 ## Run locally
 
 ```powershell
-npx --yes serve -l 5500
+python scripts/serve.py 5510
 ```
 
-Open http://localhost:5500
+Open http://localhost:5510
+
+Don't use plain `python -m http.server` on Windows: it labels `.webp` images as
+generic downloads, so download managers like IDM grab them and the page shows
+empty boxes. `scripts/serve.py` sets the right file types.
 
 ## Deploy — Cloudflare Pages
 
